@@ -1,0 +1,12 @@
+notebook:
+  name: "Student Notebook"
+  sections:
+    - layout: cornell_notes
+      count: 40
+      page_number_start: 1
+
+    - layout: graph
+      count: 10
+
+    - layout: blank
+      count: 4

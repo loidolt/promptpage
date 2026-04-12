@@ -1,0 +1,134 @@
+meta:
+  name: "Daily Planner"
+  description: "Time-blocked daily page with priorities, tasks, and notes"
+  tags: [planner, daily, productivity]
+
+page_spec:
+  preset: a5_portrait
+
+global:
+  accent_color: "#3B6B8A"
+  line_color: "#D4D4D4"
+  label_color: "#888888"
+  page_number:
+    enabled: true
+    format: "{n}"
+    font_size: 7
+    color: "#BBBBBB"
+    align: right
+
+decorations:
+  - type: accent_stripe
+    side: top
+    width_mm: 2
+    color: "{accent_color}"
+
+zones:
+  split: horizontal
+  at_mm: 18
+  children:
+    header:
+      padding_mm: [2, 0, 2, 0]
+      primitives:
+        - type: date_field
+          format: "Date: ____________"
+          font_size: 9
+          position: top_left
+          color: "#444444"
+        - type: text_field
+          label: "Focus:"
+          position: bottom_left
+          font_size: 8
+          color: "{label_color}"
+          width_mm: 80
+        - type: separator
+          side: bottom
+          weight: 0.6
+          color: "{accent_color}"
+
+    body:
+      split: vertical
+      at: "60%"
+      children:
+        schedule:
+          padding_mm: [2, 0, 0, 0]
+          primitives:
+            - type: label
+              text: "SCHEDULE"
+              font_size: 6
+              color: "{label_color}"
+              position: top_left
+              padding_mm: [0, 0, 0, 3]
+            - type: ruled_lines
+              spacing_mm: 7
+              color: "{line_color}"
+              weight: 0.2
+            - type: separator
+              side: right
+              weight: 0.4
+              color: "{line_color}"
+
+        sidebar:
+          split: horizontal
+          ratio: [2, 2, 3]
+          children:
+            priorities:
+              padding_mm: [2, 0, 0, 3]
+              primitives:
+                - type: label
+                  text: "TOP 3"
+                  font_size: 6
+                  color: "{label_color}"
+                  position: top_left
+                  padding_mm: [0, 0, 0, 0]
+                - type: checkbox_column
+                  spacing_mm: 10
+                  size_mm: 3
+                  count: 3
+                  shape: circle
+                  color: "{accent_color}"
+                - type: ruled_lines
+                  spacing_mm: 10
+                  color: "{line_color}"
+                  weight: 0.2
+                - type: separator
+                  side: bottom
+                  weight: 0.3
+                  color: "{line_color}"
+
+            tasks:
+              padding_mm: [2, 0, 0, 3]
+              primitives:
+                - type: label
+                  text: "TASKS"
+                  font_size: 6
+                  color: "{label_color}"
+                  position: top_left
+                  padding_mm: [0, 0, 0, 0]
+                - type: checkbox_column
+                  spacing_mm: 7
+                  size_mm: 3
+                  shape: square
+                  color: "#AAAAAA"
+                - type: ruled_lines
+                  spacing_mm: 7
+                  color: "{line_color}"
+                  weight: 0.2
+                - type: separator
+                  side: bottom
+                  weight: 0.3
+                  color: "{line_color}"
+
+            notes:
+              padding_mm: [2, 0, 0, 3]
+              primitives:
+                - type: label
+                  text: "NOTES"
+                  font_size: 6
+                  color: "{label_color}"
+                  position: top_left
+                  padding_mm: [0, 0, 0, 0]
+                - type: dot_grid
+                  spacing_mm: 4
+                  dot_radius: 0.3
+                  color: "#CCCCCC"

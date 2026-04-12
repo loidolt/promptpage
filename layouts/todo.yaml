@@ -1,0 +1,85 @@
+meta:
+  name: "To-Do List"
+  description: "Prioritized to-do list with categories"
+  tags: [productivity, todo, tasks]
+
+page_spec:
+  preset: a5_portrait
+
+global:
+  accent_color: "#E67E22"
+  line_color: "#D4D4D4"
+  label_color: "#888888"
+  page_number:
+    enabled: true
+    format: "{n}"
+    font_size: 7
+    color: "#BBBBBB"
+    align: center
+
+decorations:
+  - type: accent_stripe
+    side: top
+    width_mm: 2
+    color: "{accent_color}"
+
+zones:
+  split: horizontal
+  at: "8%"
+  children:
+    header:
+      padding_mm: [2, 0, 1, 0]
+      primitives:
+        - type: date_field
+          format: "Date: __________"
+          font_size: 8
+          position: top_left
+          color: "#444444"
+        - type: separator
+          side: bottom
+          weight: 0.5
+          color: "{accent_color}"
+
+    body:
+      split: horizontal
+      ratio: [3, 5]
+      children:
+        priority:
+          padding_mm: [2, 0, 1, 0]
+          primitives:
+            - type: label
+              text: "MUST DO TODAY"
+              font_size: 7
+              color: "{accent_color}"
+              position: top_left
+            - type: checkbox_column
+              spacing_mm: 9
+              size_mm: 3.5
+              shape: circle
+              color: "{accent_color}"
+            - type: ruled_lines
+              spacing_mm: 9
+              color: "{line_color}"
+              weight: 0.2
+            - type: separator
+              side: bottom
+              weight: 0.3
+              color: "{line_color}"
+
+        tasks:
+          padding_mm: [2, 0, 0, 0]
+          primitives:
+            - type: label
+              text: "OTHER TASKS"
+              font_size: 7
+              color: "{label_color}"
+              position: top_left
+            - type: checkbox_column
+              spacing_mm: 7
+              size_mm: 3
+              shape: square
+              color: "#AAAAAA"
+            - type: ruled_lines
+              spacing_mm: 7
+              color: "{line_color}"
+              weight: 0.2

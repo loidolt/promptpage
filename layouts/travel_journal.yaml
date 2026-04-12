@@ -1,0 +1,92 @@
+meta:
+  name: "Travel Journal"
+  description: "Travel journal page with location, highlights, and sketch area"
+  tags: [journal, travel, creative]
+
+page_spec:
+  preset: a5_portrait
+
+global:
+  accent_color: "#16A085"
+  line_color: "#D4D4D4"
+  label_color: "#888888"
+
+decorations:
+  - type: accent_stripe
+    side: top
+    width_mm: 2
+    color: "{accent_color}"
+
+zones:
+  split: horizontal
+  ratio: [1, 4, 5]
+  children:
+    header:
+      padding_mm: [2, 0, 1, 0]
+      primitives:
+        - type: text_field
+          label: "Location:"
+          width_mm: 70
+          position: top_left
+          font_size: 9
+          color: "#444444"
+        - type: date_field
+          format: "Date: __________"
+          font_size: 8
+          position: top_right
+        - type: separator
+          side: bottom
+          weight: 0.5
+          color: "{accent_color}"
+
+    sketch_area:
+      padding_mm: [3, 3, 3, 3]
+      primitives:
+        - type: label
+          text: "SKETCH / PHOTO"
+          font_size: 6
+          color: "{label_color}"
+          position: top_left
+          padding_mm: [0, 0, 0, 0]
+        - type: border
+          color: "{line_color}"
+          weight: 0.3
+          style: dashed
+        - type: separator
+          side: bottom
+          weight: 0.3
+          color: "{line_color}"
+
+    journal:
+      split: horizontal
+      ratio: [2, 3]
+      children:
+        highlights:
+          padding_mm: [2, 0, 1, 0]
+          primitives:
+            - type: label
+              text: "HIGHLIGHTS"
+              font_size: 6
+              color: "{accent_color}"
+              position: top_left
+            - type: ruled_lines
+              spacing_mm: 7
+              color: "{line_color}"
+              weight: 0.2
+            - type: separator
+              side: bottom
+              weight: 0.3
+              color: "{line_color}"
+
+        notes:
+          padding_mm: [2, 0, 0, 0]
+          primitives:
+            - type: label
+              text: "NOTES & MEMORIES"
+              font_size: 6
+              color: "{accent_color}"
+              position: top_left
+            - type: ruled_lines
+              spacing_mm: 7
+              color: "{line_color}"
+              weight: 0.2

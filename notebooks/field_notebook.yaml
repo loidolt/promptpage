@@ -1,0 +1,15 @@
+notebook:
+  name: "Field Notebook"
+  sections:
+    - layout: ruled
+      count: 20
+      page_number_start: 1
+
+    - layout: graph
+      count: 10
+
+    - layout: dot_grid
+      count: 10
+
+    - layout: blank
+      count: 4

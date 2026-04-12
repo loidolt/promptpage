@@ -1,0 +1,49 @@
+meta:
+  name: "Music Staff Paper"
+  description: "Standard music manuscript paper with staves"
+  tags: [music, staff, manuscript, specialty]
+
+page_spec:
+  preset: a4_portrait
+
+global:
+  line_color: "#BBBBBB"
+  label_color: "#999999"
+  page_number:
+    enabled: true
+    format: "{n}"
+    font_size: 7
+    color: "#BBBBBB"
+    align: center
+
+zones:
+  split: horizontal
+  at: "6%"
+  children:
+    header:
+      padding_mm: [2, 0, 1, 0]
+      primitives:
+        - type: text_field
+          label: "Title:"
+          width_mm: 120
+          position: top_left
+          font_size: 10
+          color: "#666666"
+        - type: date_field
+          format: "Date: __________"
+          font_size: 8
+          position: top_right
+          color: "{label_color}"
+        - type: separator
+          side: bottom
+          weight: 0.3
+          color: "{line_color}"
+
+    staves:
+      padding_mm: [4, 0, 0, 0]
+      primitives:
+        - type: music_staff
+          staff_spacing_mm: 2.0
+          color: "{line_color}"
+          weight: 0.3
+          gap_mm: 12

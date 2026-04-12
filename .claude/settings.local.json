@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m pytest tests/ -x -q)",
+      "Bash(python3 -c ':*)",
+      "mcp__playwright__browser_navigate",
+      "Bash(open \"http://localhost:8765/daily_planner.html\")",
+      "Bash(python3 -m promptpage render layouts/daily_planner.yaml -o /tmp/promptpage_review/cli_test.html)",
+      "Bash(python3 -m pytest tests/ -v --tb=short)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(npm install:*)",
+      "Bash(/opt/homebrew/opt/node/bin/node --version)",
+      "Bash(npx tsc:*)",
+      "Bash(npx wrangler:*)",
+      "Bash(npx vitest:*)",
+      "Bash(curl -s http://localhost:8787/)",
+      "mcp__playwright__browser_take_screenshot",
+      "Bash(curl -s http://localhost:8787/api/info)",
+      "mcp__playwright__browser_console_messages",
+      "mcp__playwright__browser_close"
+    ]
+  }
+}

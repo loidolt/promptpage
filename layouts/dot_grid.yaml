@@ -1,0 +1,23 @@
+meta:
+  name: "Dot Grid"
+  description: "Dot grid notebook page"
+  tags: [basic, dot, grid, bullet-journal]
+
+page_spec:
+  preset: a5_portrait
+
+global:
+  line_color: "#CCCCCC"
+  page_number:
+    enabled: true
+    format: "{n}"
+    font_size: 7
+    color: "#BBBBBB"
+    align: center
+
+zones:
+  primitives:
+    - type: dot_grid
+      spacing_mm: 5
+      dot_radius: 0.3
+      color: "{line_color}"

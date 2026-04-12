@@ -1,0 +1,189 @@
+meta:
+  name: "Project Canvas"
+  description: "One-page project planning canvas with structured sections"
+  tags: [planning, project, canvas, business]
+
+page_spec:
+  preset: a4_landscape
+
+global:
+  accent_color: "#2C3E50"
+  line_color: "#D4D4D4"
+  label_color: "#888888"
+
+decorations:
+  - type: accent_stripe
+    side: top
+    width_mm: 2
+    color: "{accent_color}"
+
+zones:
+  split: horizontal
+  at: "8%"
+  children:
+    header:
+      padding_mm: [2, 0, 1, 0]
+      primitives:
+        - type: text_field
+          label: "Project:"
+          width_mm: 120
+          position: top_left
+          font_size: 11
+          color: "#333333"
+        - type: date_field
+          format: "Date: __________"
+          font_size: 8
+          position: top_right
+        - type: separator
+          side: bottom
+          weight: 0.6
+          color: "{accent_color}"
+
+    body:
+      split: horizontal
+      ratio: [3, 4, 3]
+      children:
+        top_row:
+          split: vertical
+          equal: 3
+          children:
+            purpose:
+              padding_mm: [2, 2, 2, 0]
+              primitives:
+                - type: label
+                  text: "PURPOSE / WHY"
+                  font_size: 6
+                  color: "{accent_color}"
+                  position: top_left
+                - type: dot_grid
+                  spacing_mm: 4
+                  color: "#E0E0E0"
+                  dot_radius: 0.2
+                - type: border
+                  color: "{line_color}"
+                  weight: 0.3
+            scope:
+              padding_mm: [2, 2, 2, 2]
+              primitives:
+                - type: label
+                  text: "SCOPE / DELIVERABLES"
+                  font_size: 6
+                  color: "{accent_color}"
+                  position: top_left
+                - type: ruled_lines
+                  spacing_mm: 6
+                  color: "{line_color}"
+                  weight: 0.2
+                - type: border
+                  color: "{line_color}"
+                  weight: 0.3
+            stakeholders:
+              padding_mm: [2, 0, 2, 2]
+              primitives:
+                - type: label
+                  text: "STAKEHOLDERS"
+                  font_size: 6
+                  color: "{accent_color}"
+                  position: top_left
+                - type: ruled_lines
+                  spacing_mm: 6
+                  color: "{line_color}"
+                  weight: 0.2
+                - type: border
+                  color: "{line_color}"
+                  weight: 0.3
+
+        middle_row:
+          split: vertical
+          equal: 2
+          children:
+            milestones:
+              padding_mm: [2, 2, 2, 0]
+              primitives:
+                - type: label
+                  text: "KEY MILESTONES"
+                  font_size: 6
+                  color: "{accent_color}"
+                  position: top_left
+                - type: checkbox_column
+                  spacing_mm: 8
+                  size_mm: 3
+                  shape: square
+                  color: "{accent_color}"
+                - type: ruled_lines
+                  spacing_mm: 8
+                  color: "{line_color}"
+                  weight: 0.2
+                - type: border
+                  color: "{line_color}"
+                  weight: 0.3
+            risks:
+              padding_mm: [2, 0, 2, 2]
+              primitives:
+                - type: label
+                  text: "RISKS & BLOCKERS"
+                  font_size: 6
+                  color: "{accent_color}"
+                  position: top_left
+                - type: ruled_lines
+                  spacing_mm: 7
+                  color: "{line_color}"
+                  weight: 0.2
+                - type: border
+                  color: "{line_color}"
+                  weight: 0.3
+
+        bottom_row:
+          split: vertical
+          equal: 3
+          children:
+            resources:
+              padding_mm: [2, 2, 2, 0]
+              primitives:
+                - type: label
+                  text: "RESOURCES NEEDED"
+                  font_size: 6
+                  color: "{accent_color}"
+                  position: top_left
+                - type: ruled_lines
+                  spacing_mm: 6
+                  color: "{line_color}"
+                  weight: 0.2
+                - type: border
+                  color: "{line_color}"
+                  weight: 0.3
+            timeline:
+              padding_mm: [2, 2, 2, 2]
+              primitives:
+                - type: label
+                  text: "TIMELINE"
+                  font_size: 6
+                  color: "{accent_color}"
+                  position: top_left
+                - type: ruled_lines
+                  spacing_mm: 6
+                  color: "{line_color}"
+                  weight: 0.2
+                - type: border
+                  color: "{line_color}"
+                  weight: 0.3
+            success:
+              padding_mm: [2, 0, 2, 2]
+              primitives:
+                - type: label
+                  text: "SUCCESS CRITERIA"
+                  font_size: 6
+                  color: "{accent_color}"
+                  position: top_left
+                - type: checkbox_column
+                  spacing_mm: 7
+                  size_mm: 3
+                  shape: circle
+                  color: "{accent_color}"
+                - type: ruled_lines
+                  spacing_mm: 7
+                  color: "{line_color}"
+                  weight: 0.2
+                - type: border
+                  color: "{line_color}"
+                  weight: 0.3

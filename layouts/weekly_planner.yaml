@@ -1,0 +1,191 @@
+meta:
+  name: "Weekly Planner"
+  description: "Week-at-a-glance planner with 7 days and notes"
+  tags: [planner, weekly, productivity]
+
+page_spec:
+  preset: a5_landscape
+
+global:
+  accent_color: "#3B6B8A"
+  line_color: "#D4D4D4"
+  label_color: "#888888"
+  page_number:
+    enabled: true
+    format: "{n}"
+    font_size: 7
+    color: "#BBBBBB"
+    align: right
+
+decorations:
+  - type: accent_stripe
+    side: top
+    width_mm: 1.5
+    color: "{accent_color}"
+
+zones:
+  split: horizontal
+  at: "10%"
+  children:
+    header:
+      primitives:
+        - type: label
+          text: "Week of _______________"
+          font_size: 10
+          color: "#444444"
+          position: top_left
+          padding_mm: [2, 0, 0, 0]
+        - type: separator
+          side: bottom
+          weight: 0.5
+          color: "{accent_color}"
+
+    body:
+      split: vertical
+      at: "50%"
+      children:
+        left_days:
+          split: horizontal
+          equal: 4
+          children:
+            mon:
+              padding_mm: [1, 2, 1, 0]
+              primitives:
+                - type: label
+                  text: "Monday"
+                  font_size: 7
+                  color: "{label_color}"
+                  position: top_left
+                - type: ruled_lines
+                  spacing_mm: 6
+                  color: "{line_color}"
+                  weight: 0.2
+                - type: separator
+                  side: bottom
+                  weight: 0.2
+                  color: "{line_color}"
+            tue:
+              padding_mm: [1, 2, 1, 0]
+              primitives:
+                - type: label
+                  text: "Tuesday"
+                  font_size: 7
+                  color: "{label_color}"
+                  position: top_left
+                - type: ruled_lines
+                  spacing_mm: 6
+                  color: "{line_color}"
+                  weight: 0.2
+                - type: separator
+                  side: bottom
+                  weight: 0.2
+                  color: "{line_color}"
+            wed:
+              padding_mm: [1, 2, 1, 0]
+              primitives:
+                - type: label
+                  text: "Wednesday"
+                  font_size: 7
+                  color: "{label_color}"
+                  position: top_left
+                - type: ruled_lines
+                  spacing_mm: 6
+                  color: "{line_color}"
+                  weight: 0.2
+                - type: separator
+                  side: bottom
+                  weight: 0.2
+                  color: "{line_color}"
+            thu:
+              padding_mm: [1, 2, 1, 0]
+              primitives:
+                - type: label
+                  text: "Thursday"
+                  font_size: 7
+                  color: "{label_color}"
+                  position: top_left
+                - type: ruled_lines
+                  spacing_mm: 6
+                  color: "{line_color}"
+                  weight: 0.2
+
+        right_side:
+          split: horizontal
+          ratio: [1, 1, 1, 1]
+          children:
+            fri:
+              padding_mm: [1, 0, 1, 2]
+              primitives:
+                - type: label
+                  text: "Friday"
+                  font_size: 7
+                  color: "{label_color}"
+                  position: top_left
+                - type: ruled_lines
+                  spacing_mm: 6
+                  color: "{line_color}"
+                  weight: 0.2
+                - type: separator
+                  side: bottom
+                  weight: 0.2
+                  color: "{line_color}"
+                - type: separator
+                  side: left
+                  weight: 0.3
+                  color: "{line_color}"
+            sat:
+              padding_mm: [1, 0, 1, 2]
+              primitives:
+                - type: label
+                  text: "Saturday"
+                  font_size: 7
+                  color: "{label_color}"
+                  position: top_left
+                - type: ruled_lines
+                  spacing_mm: 6
+                  color: "{line_color}"
+                  weight: 0.2
+                - type: separator
+                  side: bottom
+                  weight: 0.2
+                  color: "{line_color}"
+                - type: separator
+                  side: left
+                  weight: 0.3
+                  color: "{line_color}"
+            sun:
+              padding_mm: [1, 0, 1, 2]
+              primitives:
+                - type: label
+                  text: "Sunday"
+                  font_size: 7
+                  color: "{label_color}"
+                  position: top_left
+                - type: ruled_lines
+                  spacing_mm: 6
+                  color: "{line_color}"
+                  weight: 0.2
+                - type: separator
+                  side: bottom
+                  weight: 0.2
+                  color: "{line_color}"
+                - type: separator
+                  side: left
+                  weight: 0.3
+                  color: "{line_color}"
+            notes:
+              padding_mm: [1, 0, 1, 2]
+              primitives:
+                - type: label
+                  text: "Notes & Goals"
+                  font_size: 7
+                  color: "{label_color}"
+                  position: top_left
+                - type: dot_grid
+                  spacing_mm: 4
+                  dot_radius: 0.3
+                  color: "#CCCCCC"
+                - type: separator
+                  side: left
+                  weight: 0.3
+                  color: "{line_color}"

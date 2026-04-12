@@ -1,0 +1,12 @@
+name = "promptpage-mcp"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[durable_objects.bindings]]
+name = "MCP_OBJECT"
+class_name = "PromptPageMCP"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["PromptPageMCP"]

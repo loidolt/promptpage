@@ -1,0 +1,27 @@
+meta:
+  name: "Graph Paper"
+  description: "Square grid graph paper with major lines"
+  tags: [basic, graph, grid, math, engineering]
+
+page_spec:
+  preset: a5_portrait
+
+global:
+  line_color: "#D4E8D4"
+  accent_color: "#8CB88C"
+  page_number:
+    enabled: true
+    format: "{n}"
+    font_size: 7
+    color: "#BBBBBB"
+    align: center
+
+zones:
+  primitives:
+    - type: graph_grid
+      spacing_mm: 5
+      color: "{line_color}"
+      weight: 0.2
+      major_every: 5
+      major_color: "{accent_color}"
+      major_weight: 0.4

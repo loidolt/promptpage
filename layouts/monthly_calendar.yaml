@@ -1,0 +1,131 @@
+meta:
+  name: "Monthly Calendar"
+  description: "Monthly calendar grid with notes area"
+  tags: [planner, monthly, calendar]
+
+page_spec:
+  preset: a5_landscape
+
+global:
+  accent_color: "#5B7B9A"
+  line_color: "#D4D4D4"
+  label_color: "#888888"
+
+zones:
+  split: horizontal
+  at: "12%"
+  children:
+    header:
+      primitives:
+        - type: label
+          text: "Month: ________________  Year: ________"
+          font_size: 10
+          color: "#444444"
+          position: top_left
+          padding_mm: [3, 0, 0, 0]
+        - type: separator
+          side: bottom
+          weight: 0.5
+          color: "{accent_color}"
+
+    body:
+      split: horizontal
+      at: "80%"
+      children:
+        grid:
+          split: horizontal
+          at_mm: 8
+          children:
+            day_headers:
+              split: vertical
+              equal: 7
+              children:
+                h_mon:
+                  primitives:
+                    - type: label
+                      text: "Mon"
+                      font_size: 6
+                      color: "{label_color}"
+                      align: center
+                      position: center
+                h_tue:
+                  primitives:
+                    - type: label
+                      text: "Tue"
+                      font_size: 6
+                      color: "{label_color}"
+                      align: center
+                      position: center
+                h_wed:
+                  primitives:
+                    - type: label
+                      text: "Wed"
+                      font_size: 6
+                      color: "{label_color}"
+                      align: center
+                      position: center
+                h_thu:
+                  primitives:
+                    - type: label
+                      text: "Thu"
+                      font_size: 6
+                      color: "{label_color}"
+                      align: center
+                      position: center
+                h_fri:
+                  primitives:
+                    - type: label
+                      text: "Fri"
+                      font_size: 6
+                      color: "{label_color}"
+                      align: center
+                      position: center
+                h_sat:
+                  primitives:
+                    - type: label
+                      text: "Sat"
+                      font_size: 6
+                      color: "{label_color}"
+                      align: center
+                      position: center
+                h_sun:
+                  primitives:
+                    - type: label
+                      text: "Sun"
+                      font_size: 6
+                      color: "{label_color}"
+                      align: center
+                      position: center
+
+            calendar_grid:
+              primitives:
+                - type: border
+                  color: "{line_color}"
+                  weight: 0.5
+                - type: columns
+                  count: 7
+                  gutter_mm: 0
+                  separator_color: "{line_color}"
+                  separator_weight: 0.3
+                - type: ruled_lines
+                  spacing_mm: 16
+                  color: "{line_color}"
+                  weight: 0.3
+
+        notes:
+          padding_mm: [2, 0, 0, 0]
+          primitives:
+            - type: separator
+              side: top
+              weight: 0.3
+              color: "{accent_color}"
+            - type: label
+              text: "Notes"
+              font_size: 6
+              color: "{label_color}"
+              position: top_left
+              padding_mm: [1, 0, 0, 0]
+            - type: ruled_lines
+              spacing_mm: 5
+              color: "{line_color}"
+              weight: 0.2

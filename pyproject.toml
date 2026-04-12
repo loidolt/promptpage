@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptpage"
+version = "0.1.0"
+description = "AI-driven printable notebook template engine"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+    "reportlab>=4.1",
+    "pydantic>=2.5",
+    "click>=8.1",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+ai = [
+    "anthropic>=0.39",
+]
+preview = [
+    "pdf2image>=1.16",
+    "Pillow>=10.0",
+]
+imposition = [
+    "pypdf>=3.0",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "anthropic>=0.39",
+]
+
+[project.scripts]
+promptpage = "promptpage.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

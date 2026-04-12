@@ -1,0 +1,18 @@
+notebook:
+  name: "Bullet Journal"
+  sections:
+    - layout: blank
+      count: 1
+
+    - layout: monthly_calendar
+      count: 2
+
+    - layout: habit_tracker
+      count: 1
+
+    - layout: dot_grid
+      count: 30
+      page_number_start: 1
+
+    - layout: blank
+      count: 2

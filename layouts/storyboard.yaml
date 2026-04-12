@@ -1,0 +1,126 @@
+meta:
+  name: "Storyboard"
+  description: "6-panel storyboard with notes area under each frame"
+  tags: [creative, storyboard, film, animation]
+
+page_spec:
+  preset: a4_landscape
+
+global:
+  line_color: "#D4D4D4"
+  label_color: "#AAAAAA"
+  page_number:
+    enabled: true
+    format: "{n}"
+    font_size: 7
+    color: "#BBBBBB"
+    align: right
+
+zones:
+  split: horizontal
+  at: "6%"
+  children:
+    header:
+      padding_mm: [2, 0, 1, 0]
+      primitives:
+        - type: text_field
+          label: "Project:"
+          width_mm: 100
+          position: top_left
+          font_size: 9
+          color: "#444444"
+        - type: text_field
+          label: "Scene:"
+          width_mm: 40
+          position: top_right
+          font_size: 9
+          color: "#444444"
+        - type: separator
+          side: bottom
+          weight: 0.3
+          color: "{line_color}"
+
+    frames:
+      split: horizontal
+      equal: 2
+      children:
+        row1:
+          split: vertical
+          equal: 3
+          children:
+            frame1:
+              padding_mm: [2, 3, 2, 3]
+              primitives:
+                - type: border
+                  color: "{line_color}"
+                  weight: 0.5
+                - type: label
+                  text: "1"
+                  font_size: 6
+                  color: "{label_color}"
+                  position: top_left
+                  padding_mm: [1, 0, 0, 1]
+            frame2:
+              padding_mm: [2, 3, 2, 3]
+              primitives:
+                - type: border
+                  color: "{line_color}"
+                  weight: 0.5
+                - type: label
+                  text: "2"
+                  font_size: 6
+                  color: "{label_color}"
+                  position: top_left
+                  padding_mm: [1, 0, 0, 1]
+            frame3:
+              padding_mm: [2, 3, 2, 3]
+              primitives:
+                - type: border
+                  color: "{line_color}"
+                  weight: 0.5
+                - type: label
+                  text: "3"
+                  font_size: 6
+                  color: "{label_color}"
+                  position: top_left
+                  padding_mm: [1, 0, 0, 1]
+        row2:
+          split: vertical
+          equal: 3
+          children:
+            frame4:
+              padding_mm: [2, 3, 2, 3]
+              primitives:
+                - type: border
+                  color: "{line_color}"
+                  weight: 0.5
+                - type: label
+                  text: "4"
+                  font_size: 6
+                  color: "{label_color}"
+                  position: top_left
+                  padding_mm: [1, 0, 0, 1]
+            frame5:
+              padding_mm: [2, 3, 2, 3]
+              primitives:
+                - type: border
+                  color: "{line_color}"
+                  weight: 0.5
+                - type: label
+                  text: "5"
+                  font_size: 6
+                  color: "{label_color}"
+                  position: top_left
+                  padding_mm: [1, 0, 0, 1]
+            frame6:
+              padding_mm: [2, 3, 2, 3]
+              primitives:
+                - type: border
+                  color: "{line_color}"
+                  weight: 0.5
+                - type: label
+                  text: "6"
+                  font_size: 6
+                  color: "{label_color}"
+                  position: top_left
+                  padding_mm: [1, 0, 0, 1]

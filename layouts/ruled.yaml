@@ -1,0 +1,23 @@
+meta:
+  name: "Ruled Lines"
+  description: "Simple ruled notebook page"
+  tags: [basic, ruled, writing]
+
+page_spec:
+  preset: a5_portrait
+
+global:
+  line_color: "#D0D0D0"
+  page_number:
+    enabled: true
+    format: "{n}"
+    font_size: 7
+    color: "#BBBBBB"
+    align: center
+
+zones:
+  primitives:
+    - type: ruled_lines
+      spacing_mm: 7
+      color: "{line_color}"
+      weight: 0.3

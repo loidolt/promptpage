@@ -1,0 +1,10 @@
+meta:
+  name: "Blank Page"
+  description: "Completely blank page"
+  tags: [basic, blank]
+
+page_spec:
+  preset: a5_portrait
+
+zones:
+  primitives: []

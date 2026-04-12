@@ -1,0 +1,203 @@
+meta:
+  name: "Reading Log"
+  description: "Book reading tracker with rating and notes"
+  tags: [tracker, reading, books]
+
+page_spec:
+  preset: a5_portrait
+
+global:
+  accent_color: "#8B4513"
+  line_color: "#D4D4D4"
+  label_color: "#888888"
+
+decorations:
+  - type: accent_stripe
+    side: top
+    width_mm: 1.5
+    color: "{accent_color}"
+
+zones:
+  split: horizontal
+  ratio: [1, 3, 3, 3, 3]
+  children:
+    header:
+      padding_mm: [2, 0, 1, 0]
+      primitives:
+        - type: label
+          text: "Reading Log"
+          font_size: 11
+          color: "#444444"
+          position: top_left
+        - type: separator
+          side: bottom
+          weight: 0.5
+          color: "{accent_color}"
+    entry1:
+      split: horizontal
+      ratio: [2, 1, 1, 2]
+      children:
+        info1:
+          padding_mm: [2, 0, 0, 0]
+          primitives:
+            - type: text_field
+              label: "Title:"
+              width_mm: 90
+              position: top_left
+              font_size: 8
+              color: "#444444"
+            - type: text_field
+              label: "Author:"
+              width_mm: 60
+              position: bottom_left
+              font_size: 7
+              color: "{label_color}"
+        notes_lines1:
+          primitives:
+            - type: ruled_lines
+              spacing_mm: 6
+              color: "{line_color}"
+              weight: 0.2
+        rating1:
+          primitives:
+            - type: rating_scale
+              min_val: 1
+              max_val: 5
+              shape: circle
+              size_mm: 4
+              color: "{accent_color}"
+        summary1:
+          primitives:
+            - type: ruled_lines
+              spacing_mm: 6
+              color: "{line_color}"
+              weight: 0.2
+            - type: separator
+              side: bottom
+              weight: 0.4
+              color: "{line_color}"
+    entry2:
+      split: horizontal
+      ratio: [2, 1, 1, 2]
+      children:
+        info2:
+          padding_mm: [2, 0, 0, 0]
+          primitives:
+            - type: text_field
+              label: "Title:"
+              width_mm: 90
+              position: top_left
+              font_size: 8
+              color: "#444444"
+            - type: text_field
+              label: "Author:"
+              width_mm: 60
+              position: bottom_left
+              font_size: 7
+              color: "{label_color}"
+        notes_lines2:
+          primitives:
+            - type: ruled_lines
+              spacing_mm: 6
+              color: "{line_color}"
+              weight: 0.2
+        rating2:
+          primitives:
+            - type: rating_scale
+              min_val: 1
+              max_val: 5
+              shape: circle
+              size_mm: 4
+              color: "{accent_color}"
+        summary2:
+          primitives:
+            - type: ruled_lines
+              spacing_mm: 6
+              color: "{line_color}"
+              weight: 0.2
+            - type: separator
+              side: bottom
+              weight: 0.4
+              color: "{line_color}"
+    entry3:
+      split: horizontal
+      ratio: [2, 1, 1, 2]
+      children:
+        info3:
+          padding_mm: [2, 0, 0, 0]
+          primitives:
+            - type: text_field
+              label: "Title:"
+              width_mm: 90
+              position: top_left
+              font_size: 8
+              color: "#444444"
+            - type: text_field
+              label: "Author:"
+              width_mm: 60
+              position: bottom_left
+              font_size: 7
+              color: "{label_color}"
+        notes_lines3:
+          primitives:
+            - type: ruled_lines
+              spacing_mm: 6
+              color: "{line_color}"
+              weight: 0.2
+        rating3:
+          primitives:
+            - type: rating_scale
+              min_val: 1
+              max_val: 5
+              shape: circle
+              size_mm: 4
+              color: "{accent_color}"
+        summary3:
+          primitives:
+            - type: ruled_lines
+              spacing_mm: 6
+              color: "{line_color}"
+              weight: 0.2
+            - type: separator
+              side: bottom
+              weight: 0.4
+              color: "{line_color}"
+    entry4:
+      split: horizontal
+      ratio: [2, 1, 1, 2]
+      children:
+        info4:
+          padding_mm: [2, 0, 0, 0]
+          primitives:
+            - type: text_field
+              label: "Title:"
+              width_mm: 90
+              position: top_left
+              font_size: 8
+              color: "#444444"
+            - type: text_field
+              label: "Author:"
+              width_mm: 60
+              position: bottom_left
+              font_size: 7
+              color: "{label_color}"
+        notes_lines4:
+          primitives:
+            - type: ruled_lines
+              spacing_mm: 6
+              color: "{line_color}"
+              weight: 0.2
+        rating4:
+          primitives:
+            - type: rating_scale
+              min_val: 1
+              max_val: 5
+              shape: circle
+              size_mm: 4
+              color: "{accent_color}"
+        summary4:
+          primitives:
+            - type: ruled_lines
+              spacing_mm: 6
+              color: "{line_color}"
+              weight: 0.2

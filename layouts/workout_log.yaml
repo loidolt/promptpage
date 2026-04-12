@@ -1,0 +1,159 @@
+meta:
+  name: "Workout Log"
+  description: "Exercise tracking with sets, reps, and notes"
+  tags: [tracker, workout, fitness, health]
+
+page_spec:
+  preset: a5_portrait
+
+global:
+  accent_color: "#E74C3C"
+  line_color: "#D4D4D4"
+  label_color: "#888888"
+
+decorations:
+  - type: accent_stripe
+    side: top
+    width_mm: 2
+    color: "{accent_color}"
+
+zones:
+  split: horizontal
+  ratio: [1, 7, 2]
+  children:
+    header:
+      padding_mm: [2, 0, 1, 0]
+      primitives:
+        - type: label
+          text: "Workout Log"
+          font_size: 11
+          color: "#444444"
+          position: top_left
+        - type: date_field
+          format: "Date: __________"
+          font_size: 8
+          position: top_right
+        - type: separator
+          side: bottom
+          weight: 0.5
+          color: "{accent_color}"
+
+    exercises:
+      split: horizontal
+      equal: 6
+      children:
+        ex1:
+          padding_mm: [1, 0, 1, 0]
+          primitives:
+            - type: text_field
+              label: "Exercise:"
+              width_mm: 60
+              position: top_left
+              font_size: 7
+              color: "#444444"
+            - type: ruled_lines
+              spacing_mm: 6
+              color: "{line_color}"
+              weight: 0.2
+            - type: separator
+              side: bottom
+              weight: 0.3
+              color: "{line_color}"
+        ex2:
+          padding_mm: [1, 0, 1, 0]
+          primitives:
+            - type: text_field
+              label: "Exercise:"
+              width_mm: 60
+              position: top_left
+              font_size: 7
+              color: "#444444"
+            - type: ruled_lines
+              spacing_mm: 6
+              color: "{line_color}"
+              weight: 0.2
+            - type: separator
+              side: bottom
+              weight: 0.3
+              color: "{line_color}"
+        ex3:
+          padding_mm: [1, 0, 1, 0]
+          primitives:
+            - type: text_field
+              label: "Exercise:"
+              width_mm: 60
+              position: top_left
+              font_size: 7
+              color: "#444444"
+            - type: ruled_lines
+              spacing_mm: 6
+              color: "{line_color}"
+              weight: 0.2
+            - type: separator
+              side: bottom
+              weight: 0.3
+              color: "{line_color}"
+        ex4:
+          padding_mm: [1, 0, 1, 0]
+          primitives:
+            - type: text_field
+              label: "Exercise:"
+              width_mm: 60
+              position: top_left
+              font_size: 7
+              color: "#444444"
+            - type: ruled_lines
+              spacing_mm: 6
+              color: "{line_color}"
+              weight: 0.2
+            - type: separator
+              side: bottom
+              weight: 0.3
+              color: "{line_color}"
+        ex5:
+          padding_mm: [1, 0, 1, 0]
+          primitives:
+            - type: text_field
+              label: "Exercise:"
+              width_mm: 60
+              position: top_left
+              font_size: 7
+              color: "#444444"
+            - type: ruled_lines
+              spacing_mm: 6
+              color: "{line_color}"
+              weight: 0.2
+            - type: separator
+              side: bottom
+              weight: 0.3
+              color: "{line_color}"
+        ex6:
+          padding_mm: [1, 0, 1, 0]
+          primitives:
+            - type: text_field
+              label: "Exercise:"
+              width_mm: 60
+              position: top_left
+              font_size: 7
+              color: "#444444"
+            - type: ruled_lines
+              spacing_mm: 6
+              color: "{line_color}"
+              weight: 0.2
+
+    notes:
+      padding_mm: [2, 0, 0, 0]
+      primitives:
+        - type: separator
+          side: top
+          weight: 0.3
+          color: "{line_color}"
+        - type: label
+          text: "NOTES"
+          font_size: 6
+          color: "{label_color}"
+          position: top_left
+        - type: ruled_lines
+          spacing_mm: 6
+          color: "{line_color}"
+          weight: 0.2

@@ -1,0 +1,98 @@
+meta:
+  name: "Budget Tracker"
+  description: "Income and expense tracking with categories"
+  tags: [tracker, budget, finance]
+
+page_spec:
+  preset: a5_portrait
+
+global:
+  accent_color: "#27AE60"
+  line_color: "#D4D4D4"
+  label_color: "#888888"
+
+decorations:
+  - type: accent_stripe
+    side: top
+    width_mm: 2
+    color: "{accent_color}"
+
+zones:
+  split: horizontal
+  ratio: [1, 4, 4, 1]
+  children:
+    header:
+      padding_mm: [2, 0, 1, 0]
+      primitives:
+        - type: label
+          text: "Budget Tracker"
+          font_size: 10
+          color: "#444444"
+          position: top_left
+        - type: text_field
+          label: "Period:"
+          position: top_right
+          font_size: 8
+          width_mm: 40
+        - type: separator
+          side: bottom
+          weight: 0.5
+          color: "{accent_color}"
+
+    income:
+      padding_mm: [2, 0, 1, 0]
+      primitives:
+        - type: label
+          text: "INCOME"
+          font_size: 7
+          color: "{accent_color}"
+          position: top_left
+        - type: ruled_lines
+          spacing_mm: 7
+          color: "{line_color}"
+          weight: 0.2
+        - type: numbering_column
+          spacing_mm: 7
+          color: "#BBBBBB"
+          font_size: 6
+        - type: separator
+          side: bottom
+          weight: 0.5
+          color: "{accent_color}"
+
+    expenses:
+      padding_mm: [2, 0, 1, 0]
+      primitives:
+        - type: label
+          text: "EXPENSES"
+          font_size: 7
+          color: "#E74C3C"
+          position: top_left
+        - type: ruled_lines
+          spacing_mm: 7
+          color: "{line_color}"
+          weight: 0.2
+        - type: numbering_column
+          spacing_mm: 7
+          color: "#BBBBBB"
+          font_size: 6
+        - type: separator
+          side: bottom
+          weight: 0.5
+          color: "{line_color}"
+
+    totals:
+      padding_mm: [2, 0, 0, 0]
+      primitives:
+        - type: text_field
+          label: "Total Income:"
+          width_mm: 40
+          position: top_left
+          font_size: 8
+          color: "{accent_color}"
+        - type: text_field
+          label: "Total Expenses:"
+          width_mm: 40
+          position: top_right
+          font_size: 8
+          color: "#E74C3C"

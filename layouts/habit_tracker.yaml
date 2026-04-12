@@ -1,0 +1,169 @@
+meta:
+  name: "Habit Tracker"
+  description: "Monthly habit tracking grid with 31-day columns"
+  tags: [tracker, habit, monthly, productivity]
+
+page_spec:
+  preset: a5_landscape
+
+global:
+  accent_color: "#6B8E6B"
+  line_color: "#D4D4D4"
+  label_color: "#888888"
+
+decorations:
+  - type: accent_stripe
+    side: top
+    width_mm: 1.5
+    color: "{accent_color}"
+
+zones:
+  split: horizontal
+  at: "12%"
+  children:
+    header:
+      primitives:
+        - type: label
+          text: "Habit Tracker"
+          font_size: 12
+          color: "#444444"
+          position: top_left
+          padding_mm: [3, 0, 0, 0]
+        - type: text_field
+          label: "Month:"
+          position: top_right
+          font_size: 9
+          width_mm: 40
+        - type: separator
+          side: bottom
+          weight: 0.5
+          color: "{accent_color}"
+
+    body:
+      split: horizontal
+      at_mm: 8
+      children:
+        day_headers:
+          primitives:
+            - type: day_number_headers
+              days: 31
+              cell_size_mm: 4.0
+              spacing_mm: 0.8
+              label_width_mm: 25
+              color: "{label_color}"
+              font_size: 5
+
+        rows:
+          split: horizontal
+          equal: 10
+          children:
+            row1:
+              primitives:
+                - type: habit_row
+                  label: ""
+                  cells: 31
+                  cell_size_mm: 4.0
+                  cell_shape: square
+                  color: "{line_color}"
+                  spacing_mm: 0.8
+                  label_width_mm: 25
+                  label_underline: true
+            row2:
+              primitives:
+                - type: habit_row
+                  label: ""
+                  cells: 31
+                  cell_size_mm: 4.0
+                  cell_shape: square
+                  color: "{line_color}"
+                  spacing_mm: 0.8
+                  label_width_mm: 25
+                  label_underline: true
+            row3:
+              primitives:
+                - type: habit_row
+                  label: ""
+                  cells: 31
+                  cell_size_mm: 4.0
+                  cell_shape: square
+                  color: "{line_color}"
+                  spacing_mm: 0.8
+                  label_width_mm: 25
+                  label_underline: true
+            row4:
+              primitives:
+                - type: habit_row
+                  label: ""
+                  cells: 31
+                  cell_size_mm: 4.0
+                  cell_shape: square
+                  color: "{line_color}"
+                  spacing_mm: 0.8
+                  label_width_mm: 25
+                  label_underline: true
+            row5:
+              primitives:
+                - type: habit_row
+                  label: ""
+                  cells: 31
+                  cell_size_mm: 4.0
+                  cell_shape: square
+                  color: "{line_color}"
+                  spacing_mm: 0.8
+                  label_width_mm: 25
+                  label_underline: true
+            row6:
+              primitives:
+                - type: habit_row
+                  label: ""
+                  cells: 31
+                  cell_size_mm: 4.0
+                  cell_shape: square
+                  color: "{line_color}"
+                  spacing_mm: 0.8
+                  label_width_mm: 25
+                  label_underline: true
+            row7:
+              primitives:
+                - type: habit_row
+                  label: ""
+                  cells: 31
+                  cell_size_mm: 4.0
+                  cell_shape: square
+                  color: "{line_color}"
+                  spacing_mm: 0.8
+                  label_width_mm: 25
+                  label_underline: true
+            row8:
+              primitives:
+                - type: habit_row
+                  label: ""
+                  cells: 31
+                  cell_size_mm: 4.0
+                  cell_shape: square
+                  color: "{line_color}"
+                  spacing_mm: 0.8
+                  label_width_mm: 25
+                  label_underline: true
+            row9:
+              primitives:
+                - type: habit_row
+                  label: ""
+                  cells: 31
+                  cell_size_mm: 4.0
+                  cell_shape: square
+                  color: "{line_color}"
+                  spacing_mm: 0.8
+                  label_width_mm: 25
+                  label_underline: true
+            row10:
+              primitives:
+                - type: habit_row
+                  label: ""
+                  cells: 31
+                  cell_size_mm: 4.0
+                  cell_shape: square
+                  color: "{line_color}"
+                  spacing_mm: 0.8
+                  label_width_mm: 25
+                  label_underline: true

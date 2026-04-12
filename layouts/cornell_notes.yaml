@@ -1,0 +1,101 @@
+meta:
+  name: "Cornell Notes"
+  description: "Cornell note-taking format with cue column and summary"
+  tags: [notes, cornell, study, academic]
+
+page_spec:
+  preset: a5_portrait
+
+global:
+  accent_color: "#2B5797"
+  line_color: "#D0D0D0"
+  label_color: "#888888"
+  page_number:
+    enabled: true
+    format: "{n}"
+    font_size: 7
+    color: "#BBBBBB"
+    align: center
+
+decorations:
+  - type: accent_stripe
+    side: top
+    width_mm: 1.5
+    color: "{accent_color}"
+
+zones:
+  split: horizontal
+  at: "8%"
+  children:
+    header:
+      padding_mm: [2, 0, 1, 0]
+      primitives:
+        - type: text_field
+          label: "Topic:"
+          width_mm: 70
+          position: top_left
+          font_size: 9
+          color: "#444444"
+        - type: date_field
+          format: "Date: __________"
+          font_size: 8
+          color: "{label_color}"
+          position: top_right
+
+    body:
+      split: horizontal
+      at: "80%"
+      children:
+        main:
+          split: vertical
+          at: "30%"
+          children:
+            cue_column:
+              padding_mm: [2, 2, 2, 0]
+              primitives:
+                - type: label
+                  text: "Cues / Questions"
+                  font_size: 6
+                  color: "{label_color}"
+                  position: top_left
+                  padding_mm: [1, 0, 0, 0]
+                - type: ruled_lines
+                  spacing_mm: 7
+                  color: "{line_color}"
+                  weight: 0.2
+                - type: separator
+                  side: right
+                  weight: 0.5
+                  color: "{accent_color}"
+
+            notes_area:
+              padding_mm: [2, 0, 2, 3]
+              primitives:
+                - type: label
+                  text: "Notes"
+                  font_size: 6
+                  color: "{label_color}"
+                  position: top_left
+                  padding_mm: [1, 0, 0, 0]
+                - type: ruled_lines
+                  spacing_mm: 7
+                  color: "{line_color}"
+                  weight: 0.2
+
+        summary:
+          padding_mm: [3, 0, 0, 0]
+          primitives:
+            - type: separator
+              side: top
+              weight: 0.5
+              color: "{accent_color}"
+            - type: label
+              text: "Summary"
+              font_size: 6
+              color: "{label_color}"
+              position: top_left
+              padding_mm: [2, 0, 0, 0]
+            - type: ruled_lines
+              spacing_mm: 8
+              color: "{line_color}"
+              weight: 0.2

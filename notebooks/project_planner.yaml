@@ -1,0 +1,21 @@
+notebook:
+  name: "Project Planner"
+  sections:
+    - layout: project_canvas
+      count: 2
+
+    - layout: weekly_planner
+      count: 12
+
+    - layout: meeting_notes
+      count: 10
+
+    - layout: todo
+      count: 10
+      page_number_start: 1
+
+    - layout: dot_grid
+      count: 10
+
+    - layout: blank
+      count: 2

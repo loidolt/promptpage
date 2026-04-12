@@ -1,0 +1,75 @@
+meta:
+  name: "Recipe Card"
+  description: "Recipe card with ingredients and instructions"
+  tags: [recipe, cooking, food]
+
+page_spec:
+  preset: half_letter
+
+global:
+  accent_color: "#D35400"
+  line_color: "#D4D4D4"
+  label_color: "#888888"
+
+decorations:
+  - type: accent_stripe
+    side: top
+    width_mm: 2
+    color: "{accent_color}"
+
+zones:
+  split: horizontal
+  ratio: [1, 4, 7]
+  children:
+    header:
+      padding_mm: [3, 0, 1, 0]
+      primitives:
+        - type: text_field
+          label: "Recipe:"
+          width_mm: 90
+          position: top_left
+          font_size: 10
+          color: "#333333"
+        - type: separator
+          side: bottom
+          weight: 0.5
+          color: "{accent_color}"
+
+    ingredients:
+      padding_mm: [2, 0, 1, 0]
+      primitives:
+        - type: label
+          text: "INGREDIENTS"
+          font_size: 7
+          color: "{accent_color}"
+          position: top_left
+        - type: checkbox_column
+          spacing_mm: 7
+          size_mm: 2.5
+          shape: square
+          color: "{accent_color}"
+        - type: ruled_lines
+          spacing_mm: 7
+          color: "{line_color}"
+          weight: 0.2
+        - type: separator
+          side: bottom
+          weight: 0.3
+          color: "{line_color}"
+
+    instructions:
+      padding_mm: [2, 0, 3, 0]
+      primitives:
+        - type: label
+          text: "INSTRUCTIONS"
+          font_size: 7
+          color: "{accent_color}"
+          position: top_left
+        - type: numbering_column
+          spacing_mm: 8
+          font_size: 7
+          color: "{accent_color}"
+        - type: ruled_lines
+          spacing_mm: 8
+          color: "{line_color}"
+          weight: 0.2

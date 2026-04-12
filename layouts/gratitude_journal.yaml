@@ -1,0 +1,99 @@
+meta:
+  name: "Gratitude Journal"
+  description: "Daily gratitude prompts with reflection space"
+  tags: [journal, gratitude, wellness, daily]
+
+page_spec:
+  preset: a5_portrait
+
+global:
+  accent_color: "#F39C12"
+  line_color: "#D4D4D4"
+  label_color: "#888888"
+  page_number:
+    enabled: true
+    format: "{n}"
+    font_size: 7
+    color: "#BBBBBB"
+    align: center
+
+decorations:
+  - type: accent_stripe
+    side: top
+    width_mm: 1.5
+    color: "{accent_color}"
+
+zones:
+  split: horizontal
+  ratio: [1, 3, 3, 3]
+  children:
+    header:
+      padding_mm: [2, 0, 1, 0]
+      primitives:
+        - type: date_field
+          format: "Date: __________"
+          font_size: 8
+          position: top_left
+          color: "#444444"
+        - type: separator
+          side: bottom
+          weight: 0.5
+          color: "{accent_color}"
+
+    morning:
+      padding_mm: [2, 0, 1, 0]
+      primitives:
+        - type: label
+          text: "I AM GRATEFUL FOR..."
+          font_size: 7
+          color: "{accent_color}"
+          position: top_left
+        - type: numbering_column
+          spacing_mm: 9
+          start: 1
+          font_size: 7
+          color: "{accent_color}"
+        - type: ruled_lines
+          spacing_mm: 9
+          color: "{line_color}"
+          weight: 0.2
+        - type: separator
+          side: bottom
+          weight: 0.3
+          color: "{line_color}"
+
+    affirmation:
+      padding_mm: [2, 0, 1, 0]
+      primitives:
+        - type: label
+          text: "TODAY I WILL..."
+          font_size: 7
+          color: "{accent_color}"
+          position: top_left
+        - type: ruled_lines
+          spacing_mm: 8
+          color: "{line_color}"
+          weight: 0.2
+        - type: separator
+          side: bottom
+          weight: 0.3
+          color: "{line_color}"
+
+    reflection:
+      padding_mm: [2, 0, 0, 0]
+      primitives:
+        - type: label
+          text: "EVENING REFLECTION"
+          font_size: 7
+          color: "{accent_color}"
+          position: top_left
+        - type: label
+          text: "Best thing that happened today:"
+          font_size: 6
+          color: "{label_color}"
+          position: top_left
+          padding_mm: [6, 0, 0, 0]
+        - type: ruled_lines
+          spacing_mm: 7
+          color: "{line_color}"
+          weight: 0.2
