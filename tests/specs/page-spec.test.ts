@@ -39,6 +39,17 @@ describe("Rect", () => {
     expect(inset.width).toBe(90);
     expect(inset.height).toBe(70);
   });
+
+  it("clamps inset to zero dimensions when oversized", () => {
+    const r = new Rect(10, 10, 50, 40);
+    const inset = r.inset(0, 30, 0, 30);
+    expect(inset.width).toBe(0);
+    expect(inset.height).toBe(40);
+
+    const inset2 = r.inset(25, 0, 25, 0);
+    expect(inset2.width).toBe(50);
+    expect(inset2.height).toBe(0);
+  });
 });
 
 describe("safeArea", () => {

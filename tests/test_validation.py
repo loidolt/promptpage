@@ -42,9 +42,9 @@ def test_clamp_params_no_matching_keys():
 
 def test_all_registered_primitives_have_defaults():
     """Bug 7: every registered HTML primitive must have a PRIMITIVE_DEFAULTS entry."""
+    import promptpage.engine.html_primitives  # noqa: F401
     from promptpage.config.defaults import PRIMITIVE_DEFAULTS
     from promptpage.engine.html_registry import list_html_primitives
-    import promptpage.engine.html_primitives  # noqa: F401
 
     registered = set(list_html_primitives())
     defaults = set(PRIMITIVE_DEFAULTS.keys())

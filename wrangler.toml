@@ -10,3 +10,9 @@ class_name = "PromptPageMCP"
 [[migrations]]
 tag = "v1"
 new_classes = ["PromptPageMCP"]
+
+[observability]
+enabled = true
+
+[limits]
+cpu_ms = 50

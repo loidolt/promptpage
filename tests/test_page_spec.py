@@ -1,6 +1,5 @@
 """Tests for PageSpec and Rect core types."""
 
-import pytest
 
 from promptpage.specs.page_spec import MM_TO_PT, PageSpec, Rect
 

@@ -2,11 +2,10 @@
 
 import pytest
 
-from promptpage.engine.html_registry import get_html_primitive, list_html_primitives
-from promptpage.specs.page_spec import Rect
-
 # Ensure all HTML primitives are registered
 import promptpage.engine.html_primitives  # noqa: F401
+from promptpage.engine.html_registry import get_html_primitive, list_html_primitives
+from promptpage.specs.page_spec import Rect
 
 
 def test_all_primitives_registered():

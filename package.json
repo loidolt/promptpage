@@ -9,10 +9,11 @@
     "deploy": "wrangler deploy",
     "test": "vitest run",
     "test:watch": "vitest",
+    "type-check": "tsc --noEmit -p tsconfig.check.json",
+    "test:coverage": "vitest run --coverage",
     "embed-layouts": "npx tsx scripts/embed-layouts.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.39.0",
     "@modelcontextprotocol/sdk": "^1.12.1",
     "agents": "^0.0.98",
     "js-yaml": "^4.1.0",

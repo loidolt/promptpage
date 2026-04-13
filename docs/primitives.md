@@ -1,6 +1,6 @@
 # Primitives Reference
 
-PromptPage includes 23 drawing primitives organized into five categories. Each primitive is used inside a zone's `primitives` list:
+PromptPage includes 25 drawing primitives organized into five categories. Each primitive is used inside a zone's `primitives` list:
 
 ```yaml
 primitives:
@@ -214,6 +214,7 @@ Subdivide zone into equal columns with optional separator lines.
 | `count` | 2 | Number of columns |
 | `gutter_mm` | 5.0 | Space between columns |
 | `separator_color` | none | Color of separator lines (omit for no separators) |
+| `separator_weight` | 0.3 | Separator line width (points) |
 
 ### margin_line
 
@@ -253,6 +254,7 @@ Lettering practice guide lines with baseline, waist, cap, ascender, and descende
 | `ascender_mm` | 3.0 | Space above x-height |
 | `descender_mm` | 3.0 | Space below baseline |
 | `color` | #CCCCCC | Guide line color |
+| `baseline_color` | none | Baseline color (defaults to `color`) |
 | `weight` | 0.3 | Line width (points) |
 | `gap_mm` | 5.0 | Space between line blocks |
 
@@ -269,7 +271,9 @@ Vertical time axis with labeled hour markers for schedules.
 | `label_color` | #999999 | Label text color |
 | `label_format` | {h} | Format: `{h}` = hour, `{hh}` = 2-digit, `{H}` = 12-hour, `{ampm}` = am/pm |
 | `font_size` | 6 | Label font size (points) |
+| `font` | Helvetica | Font name |
 | `weight` | 0.3 | Line width (points) |
+| `half_hour_style` | dashed | Style for half-hour dividers (`dashed` or `solid`) |
 
 ### habit_row
 
@@ -282,7 +286,12 @@ Row of checkable cells with label for habit tracking.
 | `cell_shape` | square | `square` or `circle` |
 | `cell_size_mm` | 5.0 | Width/height of each cell |
 | `color` | #CCCCCC | Cell outline color |
+| `label_color` | #666666 | Label text color |
+| `font_size` | 7 | Label font size (points) |
+| `font` | Helvetica | Font name |
 | `spacing_mm` | 1.0 | Space between cells |
+| `label_width_mm` | none | Fixed label width (auto-calculated if omitted) |
+| `label_underline` | false | Show underline placeholder when label is empty |
 
 ### rating_scale
 
@@ -295,6 +304,12 @@ Row of ratable shapes for mood trackers or reviews.
 | `shape` | circle | `circle`, `square`, or `star` |
 | `size_mm` | 5.0 | Width/height of each shape |
 | `color` | #CCCCCC | Shape outline color |
+| `label_left` | (empty) | Label text on the left side |
+| `label_right` | (empty) | Label text on the right side |
+| `label_color` | #999999 | Label text color |
+| `font_size` | 6 | Label font size (points) |
+| `font` | Helvetica | Font name |
+| `spacing_mm` | 2.0 | Space between shapes |
 
 ### progress_bar
 
@@ -307,3 +322,28 @@ Segmented progress/completion bar.
 | `empty_color` | #F0F0F0 | Empty segment background |
 | `height_mm` | 5.0 | Bar height |
 | `spacing_mm` | 1.0 | Space between segments |
+
+### day_number_headers
+
+Row of numbered day columns, typically used above habit tracker grids.
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `days` | 31 | Number of day columns |
+| `cell_size_mm` | 4.0 | Width/height of each number cell |
+| `spacing_mm` | 0.8 | Space between cells |
+| `label_width_mm` | 25.0 | Reserved width for row label area |
+| `color` | #999999 | Number text color |
+| `font_size` | 5 | Font size (points) |
+| `font` | Helvetica | Font name |
+
+### watermark_text
+
+Centered, semi-transparent text overlay for watermarks or labels.
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `text` | (empty) | Watermark text to display |
+| `font_size` | 72 | Font size (points) |
+| `color` | #F0F0F0 | Text color |
+| `opacity` | 0.3 | Opacity from 0.0 to 1.0 |
