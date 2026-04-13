@@ -6,6 +6,12 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "8765", "--directory", "/tmp/promptpage_review"],
       "port": 8765
+    },
+    {
+      "name": "mcp-dev",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "export NVM_DIR=\"$HOME/.nvm\" && [ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\" && nvm use 22 && cd promptpage-mcp && npx wrangler dev --port 8787"],
+      "port": 8787
     }
   ]
 }
