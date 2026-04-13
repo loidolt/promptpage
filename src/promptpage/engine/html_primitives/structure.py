@@ -1,6 +1,5 @@
 """Structural HTML primitives: separators, borders, stripes, fills, columns."""
 
-from promptpage.engine.html_engine import escape
 from promptpage.engine.html_registry import html_primitive
 from promptpage.specs.page_spec import Rect
 

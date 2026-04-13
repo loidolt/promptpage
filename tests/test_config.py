@@ -3,7 +3,6 @@
 import pytest
 
 from promptpage.config.loader import parse_layout, resolve_page_spec
-from promptpage.config.schema import LayoutConfig
 from promptpage.layout.variables import substitute_variables
 
 

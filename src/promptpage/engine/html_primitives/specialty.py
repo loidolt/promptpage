@@ -2,7 +2,7 @@
 
 from promptpage.engine.html_engine import escape
 from promptpage.engine.html_registry import html_primitive
-from promptpage.specs.page_spec import Rect
+from promptpage.specs.page_spec import PT_TO_MM, Rect
 
 
 @html_primitive("music_staff")
@@ -207,7 +207,7 @@ def habit_row(
     if label_width_mm is not None:
         lw = label_width_mm
     elif label:
-        lw = max(len(label) * font_size * 0.5 / 2.835, 20)
+        lw = max(len(label) * font_size * 0.5 * PT_TO_MM, 20)
     else:
         lw = 0
 

@@ -4,7 +4,7 @@ import math
 import uuid
 
 from promptpage.engine.html_registry import html_primitive
-from promptpage.specs.page_spec import Rect
+from promptpage.specs.page_spec import PT_TO_MM, Rect
 
 
 def _uid() -> str:
@@ -22,7 +22,7 @@ def ruled_lines(
     style: str = "solid",
 ) -> str:
     """Horizontal ruled lines filling the zone using CSS gradient."""
-    weight_mm = weight * 0.353  # pt to mm (approximate)
+    weight_mm = weight * PT_TO_MM
     if style == "dashed":
         # Use SVG for dashed lines
         lines: list[str] = []
@@ -88,8 +88,7 @@ def graph_grid(
     major_weight: float = 0.5,
 ) -> str:
     """Square grid with optional major lines using CSS gradients."""
-    weight_mm = weight * 0.353
-    major_weight_mm = major_weight * 0.353
+    weight_mm = weight * PT_TO_MM
 
     # Minor grid via CSS gradient (both axes)
     css = (

@@ -2,7 +2,7 @@
 
 from promptpage.engine.drawing import DrawingEngine
 from promptpage.engine.registry import primitive
-from promptpage.specs.page_spec import Rect
+from promptpage.specs.page_spec import PT_TO_MM, Rect
 
 
 @primitive("label")
@@ -36,7 +36,7 @@ def label(
 
     # Compute text position based on position keyword
     # Font size is in pt, convert to mm for positioning offset
-    font_height_mm = font_size / 2.835  # approximate
+    font_height_mm = font_size * PT_TO_MM
 
     if "top" in position:
         y = rect.y + pad[0] + font_height_mm
@@ -101,7 +101,7 @@ def date_field(
     engine.set_fill_color(color)
     engine.set_font(font, font_size)
 
-    font_height_mm = font_size / 2.835
+    font_height_mm = font_size * PT_TO_MM
 
     if "top" in position:
         y = rect.y + font_height_mm + 2
@@ -133,7 +133,7 @@ def text_field(
     engine.set_fill_color(color)
     engine.set_font(font, font_size)
 
-    font_height_mm = font_size / 2.835
+    font_height_mm = font_size * PT_TO_MM
 
     if "top" in position:
         y = rect.y + font_height_mm + 2
@@ -152,7 +152,7 @@ def text_field(
     if label:
         engine.draw_string(x, y, label)
         # Draw underline after label text
-        label_width_mm = len(label) * font_size * 0.5 / 2.835  # rough estimate
+        label_width_mm = len(label) * font_size * 0.5 * PT_TO_MM  # rough estimate
         line_start = x + label_width_mm + 1
     else:
         line_start = x

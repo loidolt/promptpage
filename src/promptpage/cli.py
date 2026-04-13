@@ -145,7 +145,7 @@ def generate(description: str, output: Path | None, pdf: Path | None,
         output = Path("generated_layout.yaml")
 
     try:
-        config = generate_layout(
+        generate_layout(
             description,
             api_key=api_key,
             model=model,
@@ -231,7 +231,7 @@ def refine(config_path: Path, feedback: str, output: Path | None,
               help="Imposition mode (default: booklet)")
 def impose(input_pdf: Path, output: Path, mode: str) -> None:
     """Impose a PDF for print finishing (booklet or 2-up)."""
-    from promptpage.output.imposition import impose_booklet, impose_2up
+    from promptpage.output.imposition import impose_2up, impose_booklet
 
     try:
         if mode == "booklet":

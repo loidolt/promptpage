@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from functools import cached_property
 
 MM_TO_PT = 72.0 / 25.4  # 2.834645669...
+PT_TO_MM = 25.4 / 72.0  # 0.352777...
 
 
 @dataclass(frozen=True)

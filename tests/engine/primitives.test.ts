@@ -8,9 +8,9 @@ import "../../src/engine/primitives/index.js";
 const testRect = new Rect(15, 15, 118, 180);
 
 describe("Primitive registry", () => {
-  it("has all 24 primitives registered", () => {
+  it("has all 25 primitives registered", () => {
     const primitives = listHtmlPrimitives();
-    expect(primitives.length).toBeGreaterThanOrEqual(23);
+    expect(primitives.length).toBe(25);
 
     // Check key primitives exist
     const expected = [
@@ -20,6 +20,7 @@ describe("Primitive registry", () => {
       "separator", "border", "accent_stripe", "fill", "columns", "margin_line",
       "music_staff", "calligraphy_lines", "time_slots",
       "day_number_headers", "habit_row", "rating_scale", "progress_bar",
+      "watermark_text",
     ];
     for (const name of expected) {
       expect(primitives).toContain(name);
@@ -106,6 +107,104 @@ describe("Interactive primitives", () => {
     const fn = getHtmlPrimitive("checkbox_column");
     const html = fn(testRect, { spacing_mm: 7, size_mm: 3, color: "#AAA", shape: "circle" });
     expect(html).toContain("border-radius:50%");
+  });
+});
+
+describe("Additional content primitives", () => {
+  it("date_field renders format string", () => {
+    const fn = getHtmlPrimitive("date_field");
+    const html = fn(testRect, { format: "Date: ____", font_size: 8, color: "#666" });
+    expect(html).toContain("Date: ____");
+  });
+
+  it("text_field renders label with underline", () => {
+    const fn = getHtmlPrimitive("text_field");
+    const html = fn(testRect, { label: "Name", width_mm: 50, underline_color: "#CCC" });
+    expect(html).toContain("Name");
+    expect(html).toContain("border-bottom");
+  });
+});
+
+describe("Additional grid primitives", () => {
+  it("isometric_grid produces SVG lines", () => {
+    const fn = getHtmlPrimitive("isometric_grid");
+    const html = fn(testRect, { spacing_mm: 5, color: "#CCC", weight: 0.2 });
+    expect(html).toContain("<svg");
+    expect(html).toContain("<line");
+  });
+
+  it("hex_grid produces SVG pattern", () => {
+    const fn = getHtmlPrimitive("hex_grid");
+    const html = fn(testRect, { spacing_mm: 8, color: "#CCC", weight: 0.2 });
+    expect(html).toContain("<svg");
+    expect(html).toContain("<polygon");
+  });
+});
+
+describe("Additional structure primitives", () => {
+  it("columns renders column dividers", () => {
+    const fn = getHtmlPrimitive("columns");
+    const html = fn(testRect, { count: 3, gutter_mm: 5, separator_color: "#CCC" });
+    expect(html).toContain("border-left");
+  });
+
+  it("margin_line renders a vertical line", () => {
+    const fn = getHtmlPrimitive("margin_line");
+    const html = fn(testRect, { offset_mm: 20, axis: "x", color: "#FCC", weight: 0.4 });
+    expect(html).toContain("border-left");
+  });
+
+  it("margin_line renders a horizontal line", () => {
+    const fn = getHtmlPrimitive("margin_line");
+    const html = fn(testRect, { offset_mm: 20, axis: "y", color: "#FCC", weight: 0.4 });
+    expect(html).toContain("border-top");
+  });
+});
+
+describe("Additional specialty primitives", () => {
+  it("calligraphy_lines renders baseline guides", () => {
+    const fn = getHtmlPrimitive("calligraphy_lines");
+    const html = fn(testRect, { x_height_mm: 5, ascender_mm: 3, descender_mm: 3, color: "#CCC" });
+    expect(html).toContain("<svg");
+    expect(html).toContain("<line");
+  });
+
+  it("watermark_text renders text with opacity", () => {
+    const fn = getHtmlPrimitive("watermark_text");
+    const html = fn(testRect, { text: "DRAFT", font_size: 72, color: "#F0F0F0", opacity: 0.3 });
+    expect(html).toContain("DRAFT");
+    expect(html).toContain("opacity:0.3");
+  });
+
+  it("watermark_text returns empty for no text", () => {
+    const fn = getHtmlPrimitive("watermark_text");
+    const html = fn(testRect, {});
+    expect(html).toBe("");
+  });
+
+  it("habit_row renders cells", () => {
+    const fn = getHtmlPrimitive("habit_row");
+    const html = fn(testRect, { label: "Exercise", cells: 7, cell_size_mm: 5, color: "#CCC" });
+    expect(html).toContain("Exercise");
+  });
+
+  it("rating_scale renders shapes", () => {
+    const fn = getHtmlPrimitive("rating_scale");
+    const html = fn(testRect, { min_val: 1, max_val: 5, shape: "circle", size_mm: 5 });
+    expect(html).toContain("border-radius");
+  });
+
+  it("progress_bar renders segments", () => {
+    const fn = getHtmlPrimitive("progress_bar");
+    const html = fn(testRect, { segments: 10, color: "#CCC", height_mm: 5 });
+    expect(html).toContain("background:");
+  });
+
+  it("day_number_headers renders numbered headers", () => {
+    const fn = getHtmlPrimitive("day_number_headers");
+    const html = fn(testRect, { days: 31, cell_size_mm: 4 });
+    expect(html).toContain("1");
+    expect(html).toContain("31");
   });
 });
 

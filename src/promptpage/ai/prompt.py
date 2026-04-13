@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 from promptpage.config.defaults import PRIMITIVE_DEFAULTS
 from promptpage.specs.presets import PRESETS
 from promptpage.specs.validation import PRIMITIVE_LIMITS

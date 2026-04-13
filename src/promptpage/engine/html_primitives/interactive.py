@@ -1,8 +1,7 @@
 """Interactive HTML primitives: checkboxes, numbering."""
 
-from promptpage.engine.html_engine import escape
 from promptpage.engine.html_registry import html_primitive
-from promptpage.specs.page_spec import Rect
+from promptpage.specs.page_spec import PT_TO_MM, Rect
 
 
 @html_primitive("checkbox_column")
@@ -56,7 +55,7 @@ def numbering_column(
     Numbers are positioned with baseline on the ruled line.
     """
     items: list[str] = []
-    font_height_mm = font_size / 2.835
+    font_height_mm = font_size * PT_TO_MM
 
     y = spacing_mm
     num = start

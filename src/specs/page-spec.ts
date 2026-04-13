@@ -1,6 +1,7 @@
 /** Core page geometry types. All dimensions in millimeters. */
 
 export const MM_TO_PT = 72.0 / 25.4; // 2.834645669...
+export const PT_TO_MM = 25.4 / 72.0; // 0.352777...
 
 export class Rect {
   readonly x: number;
@@ -54,8 +55,8 @@ export class Rect {
     return new Rect(
       this.x + left,
       this.y + top,
-      this.width - left - right,
-      this.height - top - bottom,
+      Math.max(0, this.width - left - right),
+      Math.max(0, this.height - top - bottom),
     );
   }
 }

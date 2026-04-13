@@ -12,10 +12,11 @@ import {
 } from "../engine/html-engine.js";
 import { getHtmlPrimitive } from "../engine/registry.js";
 import { composeHtml } from "../layout/html-composer.js";
-import { safeArea, type PageSpec, type Rect } from "../specs/page-spec.js";
+import { PT_TO_MM, safeArea, type PageSpec, type Rect } from "../specs/page-spec.js";
 import { clampParams } from "../specs/validation.js";
+import { arrangeOnSheets, type SheetLayoutConfig } from "./sheet-layout.js";
 
-function renderPageHtml(
+export function renderPageHtml(
   spec: PageSpec,
   zonesConfig: Record<string, unknown>,
   decorations: Record<string, unknown>[] | undefined,
@@ -27,7 +28,7 @@ function renderPageHtml(
   let contentArea: Rect | undefined;
   if (pageNumberConfig?.enabled) {
     const pnFontSize = (pageNumberConfig.font_size as number) ?? 7;
-    const pnReserveMm = pnFontSize / 2.835 + 4;
+    const pnReserveMm = pnFontSize * PT_TO_MM + 4;
     contentArea = safeArea(spec).inset(0, 0, pnReserveMm, 0);
   }
 
@@ -95,4 +96,32 @@ export function renderLayoutToString(
 export function renderYamlToString(yamlStr: string, pages: number = 1): string {
   const config = parseLayoutYaml(yamlStr);
   return renderLayoutToString(config, pages);
+}
+
+export function renderLayoutForSheet(
+  config: LayoutConfig,
+  pages: number,
+  sheetConfig: SheetLayoutConfig,
+): string {
+  const spec = resolvePageSpec(config);
+
+  let pnConfig: Record<string, unknown> | null = null;
+  if (config.global?.page_number) {
+    pnConfig = { ...config.global.page_number };
+  }
+
+  const pageHtmls: string[] = [];
+  for (let i = 0; i < pages; i++) {
+    const pageHtml = renderPageHtml(
+      spec,
+      config.zones,
+      config.decorations,
+      i + 1,
+      pages,
+      pnConfig,
+    );
+    pageHtmls.push(pageHtml);
+  }
+
+  return arrangeOnSheets(pageHtmls, spec, sheetConfig);
 }

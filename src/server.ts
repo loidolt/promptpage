@@ -5,13 +5,171 @@ import { z } from "zod";
 
 import { LAYOUTS } from "./layouts/index.js";
 import { parseLayoutYaml, resolvePageSpec, parseLayout } from "./config/loader.js";
-import { renderLayoutToString, renderYamlToString } from "./output/render.js";
+import type { LayoutConfig } from "./config/schema.js";
+import { renderLayoutToString, renderYamlToString, renderLayoutForSheet } from "./output/render.js";
 import { buildSchemaDocument } from "./schema/prompt-builder.js";
 import { PRESETS } from "./specs/presets.js";
+import { SHEET_PRESETS, getSheetPreset } from "./specs/sheet-presets.js";
 import { PRIMITIVE_DEFAULTS } from "./config/defaults.js";
 import { PRIMITIVE_LIMITS } from "./specs/validation.js";
 import { substituteVariables } from "./config/variables.js";
+import { SheetLayoutConfigSchema } from "./config/schema.js";
+import { computeArrangement, type SheetLayoutConfig } from "./output/sheet-layout.js";
 import yaml from "js-yaml";
+
+export function isRecord(v: unknown): v is Record<string, unknown> {
+  return v !== null && typeof v === "object" && !Array.isArray(v);
+}
+
+/** Result type for tool handlers. */
+export interface ToolResult {
+  [key: string]: unknown;
+  content: { type: "text"; text: string }[];
+  isError?: boolean;
+}
+
+/** Sheet layout input from tool parameters. */
+interface SheetLayoutInput {
+  sheet_preset: string;
+  printer_margin_mm?: number;
+  auto_rotate?: boolean;
+  show_dashed_lines?: boolean;
+}
+
+/** Render pages onto printer sheets with cut marks and compute arrangement metadata. */
+function renderForSheet(
+  config: LayoutConfig,
+  pages: number,
+  sheet_layout: SheetLayoutInput,
+): { html: string; sheetMeta: Record<string, unknown> } {
+  const sheetSpec = getSheetPreset(sheet_layout.sheet_preset);
+  const templateSpec = resolvePageSpec(config);
+  const slConfig: SheetLayoutConfig = {
+    sheet: sheetSpec,
+    printerMarginMm: sheet_layout.printer_margin_mm ?? 5,
+    autoRotate: sheet_layout.auto_rotate ?? true,
+    cutMarkLengthMm: 5,
+    cutMarkOffsetMm: 2,
+    showDashedLines: sheet_layout.show_dashed_lines ?? true,
+  };
+  const html = renderLayoutForSheet(config, pages, slConfig);
+  const arr = computeArrangement(
+    sheetSpec, templateSpec.width, templateSpec.height,
+    slConfig.printerMarginMm, slConfig.autoRotate,
+  );
+  const sheetMeta = {
+    sheet: sheetSpec.name,
+    pages_per_sheet: arr.pagesPerSheet,
+    total_sheets: Math.ceil(pages / arr.pagesPerSheet),
+    rotated: arr.rotated,
+    grid: `${arr.cols}x${arr.rows}`,
+  };
+  return { html, sheetMeta };
+}
+
+/** Build a successful tool result with layout metadata. */
+function buildSuccessResult(
+  config: LayoutConfig,
+  html: string,
+  sheetMeta?: Record<string, unknown>,
+): ToolResult {
+  const meta = config.meta;
+  return {
+    content: [{
+      type: "text",
+      text: JSON.stringify({
+        html,
+        metadata: {
+          name: meta.name,
+          description: meta.description,
+          tags: meta.tags,
+          ...(sheetMeta ? { sheet_layout: sheetMeta } : {}),
+        },
+      }),
+    }],
+  };
+}
+
+/** Core logic for the render_template tool handler. */
+export function handleRenderTemplate(
+  layout: string,
+  pages: number,
+  overrides?: Record<string, unknown>,
+  sheet_layout?: SheetLayoutInput,
+): ToolResult {
+  const yamlStr = LAYOUTS[layout];
+  if (!yamlStr) {
+    const available = Object.keys(LAYOUTS).sort().join(", ");
+    return {
+      content: [{ type: "text", text: `Unknown layout '${layout}'. Available: ${available}` }],
+      isError: true,
+    };
+  }
+
+  try {
+    const loaded = yaml.load(yamlStr);
+    let raw = isRecord(loaded) ? loaded : {};
+
+    if (overrides) {
+      const globalConfig = isRecord(raw.global) ? raw.global : {};
+      raw = { ...raw, global: { ...globalConfig, ...overrides } };
+    }
+
+    const globalConfig = isRecord(raw.global) ? raw.global : {};
+    const variables: Record<string, string> = {};
+    for (const [k, v] of Object.entries(globalConfig)) {
+      if (typeof v === "string") variables[k] = v;
+      else if (typeof v === "number") variables[k] = String(v);
+    }
+    const substituted = substituteVariables(raw, variables);
+    if (!isRecord(substituted)) throw new Error("Variable substitution produced invalid config");
+
+    const config = parseLayout(substituted);
+
+    if (sheet_layout) {
+      const { html, sheetMeta } = renderForSheet(config, pages, sheet_layout);
+      return buildSuccessResult(config, html, sheetMeta);
+    }
+
+    const html = renderLayoutToString(config, pages);
+    return buildSuccessResult(config, html);
+  } catch (err) {
+    return {
+      content: [{
+        type: "text",
+        text: `Error rendering layout: ${err instanceof Error ? err.message : String(err)}`,
+      }],
+      isError: true,
+    };
+  }
+}
+
+/** Core logic for the render_custom tool handler. */
+export function handleRenderCustom(
+  yaml_config: string,
+  pages: number,
+  sheet_layout?: SheetLayoutInput,
+): ToolResult {
+  try {
+    const config = parseLayoutYaml(yaml_config);
+
+    if (sheet_layout) {
+      const { html, sheetMeta } = renderForSheet(config, pages, sheet_layout);
+      return buildSuccessResult(config, html, sheetMeta);
+    }
+
+    const html = renderYamlToString(yaml_config, pages);
+    return buildSuccessResult(config, html);
+  } catch (err) {
+    return {
+      content: [{
+        type: "text",
+        text: `Error rendering custom layout: ${err instanceof Error ? err.message : String(err)}`,
+      }],
+      isError: true,
+    };
+  }
+}
 
 export function createServer(): McpServer {
   const server = new McpServer({
@@ -27,13 +185,14 @@ export function createServer(): McpServer {
     {},
     async () => {
       const layouts = Object.entries(LAYOUTS).map(([id, yamlStr]) => {
-        const raw = yaml.load(yamlStr) as Record<string, unknown>;
-        const meta = (raw?.meta ?? {}) as Record<string, unknown>;
+        const raw = yaml.load(yamlStr);
+        const rawObj = isRecord(raw) ? raw : {};
+        const meta = isRecord(rawObj.meta) ? rawObj.meta : {};
         return {
           id,
-          name: (meta.name as string) ?? id,
-          description: (meta.description as string) ?? "",
-          tags: (meta.tags as string[]) ?? [],
+          name: typeof meta.name === "string" ? meta.name : id,
+          description: typeof meta.description === "string" ? meta.description : "",
+          tags: Array.isArray(meta.tags) ? meta.tags as string[] : [],
         };
       });
 
@@ -91,64 +250,12 @@ export function createServer(): McpServer {
         .record(z.unknown())
         .optional()
         .describe("Optional overrides for global config (colors, etc.)"),
+      sheet_layout: SheetLayoutConfigSchema.optional().describe(
+        "Arrange template pages onto printer sheets with cut marks. Use when the template size is smaller than the paper you're printing on (e.g. A5 templates on US Letter paper).",
+      ),
     },
-    async ({ layout, pages, overrides }) => {
-      const yamlStr = LAYOUTS[layout];
-      if (!yamlStr) {
-        const available = Object.keys(LAYOUTS).sort().join(", ");
-        return {
-          content: [{
-            type: "text",
-            text: `Unknown layout '${layout}'. Available: ${available}`,
-          }],
-          isError: true,
-        };
-      }
-
-      try {
-        let raw = yaml.load(yamlStr) as Record<string, unknown>;
-
-        // Apply overrides to global config
-        if (overrides) {
-          const globalConfig = (raw.global ?? {}) as Record<string, unknown>;
-          raw = { ...raw, global: { ...globalConfig, ...overrides } };
-        }
-
-        // Re-substitute variables after overrides
-        const globalConfig = (raw.global ?? {}) as Record<string, unknown>;
-        const variables: Record<string, string> = {};
-        for (const [k, v] of Object.entries(globalConfig)) {
-          if (typeof v === "string") variables[k] = v;
-          else if (typeof v === "number") variables[k] = String(v);
-        }
-        const substituted = substituteVariables(raw, variables) as Record<string, unknown>;
-
-        const config = parseLayout(substituted);
-        const html = renderLayoutToString(config, pages);
-
-        const meta = config.meta;
-        return {
-          content: [{
-            type: "text",
-            text: JSON.stringify({
-              html,
-              metadata: {
-                name: meta.name,
-                description: meta.description,
-                tags: meta.tags,
-              },
-            }),
-          }],
-        };
-      } catch (err) {
-        return {
-          content: [{
-            type: "text",
-            text: `Error rendering layout: ${err instanceof Error ? err.message : String(err)}`,
-          }],
-          isError: true,
-        };
-      }
+    async ({ layout, pages, overrides, sheet_layout }) => {
+      return handleRenderTemplate(layout, pages, overrides, sheet_layout);
     },
   );
 
@@ -158,35 +265,32 @@ export function createServer(): McpServer {
     {
       yaml_config: z.string().describe("Complete layout YAML config"),
       pages: z.number().min(1).max(50).default(1).describe("Number of pages to render"),
+      sheet_layout: SheetLayoutConfigSchema.optional().describe(
+        "Arrange template pages onto printer sheets with cut marks. Use when the template size is smaller than the paper you're printing on.",
+      ),
     },
-    async ({ yaml_config, pages }) => {
-      try {
-        const html = renderYamlToString(yaml_config, pages);
-        const config = parseLayoutYaml(yaml_config);
-        const meta = config.meta;
+    async ({ yaml_config, pages, sheet_layout }) => {
+      return handleRenderCustom(yaml_config, pages, sheet_layout);
+    },
+  );
 
-        return {
-          content: [{
-            type: "text",
-            text: JSON.stringify({
-              html,
-              metadata: {
-                name: meta.name,
-                description: meta.description,
-                tags: meta.tags,
-              },
-            }),
-          }],
-        };
-      } catch (err) {
-        return {
-          content: [{
-            type: "text",
-            text: `Error rendering custom layout: ${err instanceof Error ? err.message : String(err)}`,
-          }],
-          isError: true,
-        };
-      }
+  server.tool(
+    "list_sheet_sizes",
+    "List available printer sheet sizes for arranging templates onto printable sheets",
+    {},
+    async () => {
+      const sheets = Object.entries(SHEET_PRESETS)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([id, spec]) => ({
+          id,
+          name: spec.name,
+          width_mm: spec.width,
+          height_mm: spec.height,
+        }));
+
+      return {
+        content: [{ type: "text", text: JSON.stringify({ sheets }, null, 2) }],
+      };
     },
   );
 
@@ -230,9 +334,10 @@ export function createServer(): McpServer {
 
   // Resource templates for individual layouts
   for (const [id, yamlStr] of Object.entries(LAYOUTS)) {
-    const raw = yaml.load(yamlStr) as Record<string, unknown>;
-    const meta = (raw?.meta ?? {}) as Record<string, unknown>;
-    const name = (meta.name as string) ?? id;
+    const raw = yaml.load(yamlStr);
+    const rawObj = isRecord(raw) ? raw : {};
+    const meta = isRecord(rawObj.meta) ? rawObj.meta : {};
+    const name = typeof meta.name === "string" ? meta.name : id;
 
     server.resource(
       `layout-${id}`,

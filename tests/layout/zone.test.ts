@@ -104,6 +104,92 @@ describe("resolveZones", () => {
     expect(resolveZones(config, area, 3, 5)).toHaveLength(1);
   });
 
+  it("returns empty for equal split with n=0", () => {
+    const config = {
+      split: "vertical",
+      equal: 0,
+      children: {},
+    };
+    const zones = resolveZones(config, area);
+    expect(zones).toHaveLength(0);
+  });
+
+  it("throws for ratio split with all-zero ratios and children", () => {
+    const config = {
+      split: "horizontal",
+      ratio: [0, 0],
+      children: {
+        a: { primitives: [] },
+        b: { primitives: [] },
+      },
+    };
+    expect(() => resolveZones(config, area)).toThrow("split produced 0 rects but 2 children");
+  });
+
+  it("throws on invalid percentage string", () => {
+    const config = {
+      split: "horizontal",
+      at: "abc%",
+      children: {
+        top: { primitives: [] },
+        bottom: { primitives: [] },
+      },
+    };
+    expect(() => resolveZones(config, area)).toThrow("Invalid percentage value");
+  });
+
+  it("throws when child count exceeds split rects", () => {
+    // percentage split produces exactly 2 rects but 3 children exist
+    const config = {
+      split: "horizontal",
+      at: "50%",
+      children: {
+        a: { primitives: [] },
+        b: { primitives: [] },
+        c: { primitives: [] },
+      },
+    };
+    expect(() => resolveZones(config, area)).toThrow("split produced 2 rects but 3 children");
+  });
+
+  it("handles conditional zones - even pages", () => {
+    const config = {
+      primitives: [{ type: "label", text: "even" }],
+      only: "even",
+    };
+    expect(resolveZones(config, area, 1, 5)).toHaveLength(0);
+    expect(resolveZones(config, area, 2, 5)).toHaveLength(1);
+  });
+
+  it("handles conditional zones - first/last", () => {
+    const configFirst = { primitives: [], only: "first" };
+    const configLast = { primitives: [], only: "last" };
+    const configNotFirst = { primitives: [], only: "not_first" };
+    const configNotLast = { primitives: [], only: "not_last" };
+
+    expect(resolveZones(configFirst, area, 1, 5)).toHaveLength(1);
+    expect(resolveZones(configFirst, area, 2, 5)).toHaveLength(0);
+    expect(resolveZones(configLast, area, 5, 5)).toHaveLength(1);
+    expect(resolveZones(configLast, area, 1, 5)).toHaveLength(0);
+    expect(resolveZones(configNotFirst, area, 1, 5)).toHaveLength(0);
+    expect(resolveZones(configNotFirst, area, 2, 5)).toHaveLength(1);
+    expect(resolveZones(configNotLast, area, 5, 5)).toHaveLength(0);
+    expect(resolveZones(configNotLast, area, 4, 5)).toHaveLength(1);
+  });
+
+  it("handles 2-element padding array", () => {
+    const config = {
+      primitives: [{ type: "ruled_lines" }],
+      padding_mm: [5, 10],
+    };
+    const zones = resolveZones(config, area);
+    // [top, right, bottom, left] = [5, 10, 5, 10]
+    expect(zones[0][1].x).toBe(25);  // 15 + 10
+    expect(zones[0][1].y).toBe(20);  // 15 + 5
+    expect(zones[0][1].width).toBe(98);  // 118 - 10 - 10
+    expect(zones[0][1].height).toBe(170);  // 180 - 5 - 5
+  });
+
   it("handles nested splits", () => {
     const config = {
       split: "horizontal",

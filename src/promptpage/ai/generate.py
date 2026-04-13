@@ -10,7 +10,7 @@ from typing import Any
 import yaml
 
 from promptpage.ai.prompt import build_system_prompt
-from promptpage.config.loader import parse_layout, resolve_page_spec
+from promptpage.config.loader import parse_layout
 from promptpage.config.schema import LayoutConfig
 
 logger = logging.getLogger(__name__)

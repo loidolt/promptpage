@@ -7,13 +7,12 @@ from typing import Any
 
 from reportlab.pdfgen.canvas import Canvas
 
+# Ensure all primitives are registered
+import promptpage.engine.primitives  # noqa: F401
 from promptpage.config.loader import LayoutConfig, resolve_page_spec
 from promptpage.engine.drawing import DrawingEngine
 from promptpage.layout.composer import compose
-from promptpage.specs.page_spec import PageSpec
-
-# Ensure all primitives are registered
-import promptpage.engine.primitives  # noqa: F401
+from promptpage.specs.page_spec import PT_TO_MM, PageSpec
 
 
 def render_page(
@@ -49,7 +48,7 @@ def render_page(
     content_area = None
     if page_number_config and page_number_config.get("enabled"):
         pn_font_size = page_number_config.get("font_size", 7)
-        pn_reserve_mm = pn_font_size / 2.835 + 4  # font height + gap
+        pn_reserve_mm = pn_font_size * PT_TO_MM + 4  # font height + gap
         sa = spec.safe_area
         content_area = sa.inset(0, 0, pn_reserve_mm, 0)
 

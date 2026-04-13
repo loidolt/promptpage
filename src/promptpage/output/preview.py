@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-import io
 import subprocess
 import tempfile
 from pathlib import Path
 
-from promptpage.config.loader import LayoutConfig, resolve_page_spec
+from promptpage.config.loader import LayoutConfig
 from promptpage.output.pdf import render_layout
 
 

@@ -4,9 +4,6 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-from promptpage.engine.drawing import DrawingEngine
-from promptpage.specs.page_spec import Rect
-
 PrimitiveFunc = Callable[..., None]
 
 _REGISTRY: dict[str, PrimitiveFunc] = {}

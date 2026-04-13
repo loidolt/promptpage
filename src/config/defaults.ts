@@ -181,4 +181,10 @@ export const PRIMITIVE_DEFAULTS: Record<string, Record<string, unknown>> = {
     style: "solid",
     weight: 0.4,
   },
+  watermark_text: {
+    text: "",
+    font_size: 72,
+    color: "#F0F0F0",
+    opacity: 0.3,
+  },
 };

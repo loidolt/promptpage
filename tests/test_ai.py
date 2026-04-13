@@ -1,6 +1,5 @@
 """Tests for AI generation module — tests everything except actual API calls."""
 
-from pathlib import Path
 
 import pytest
 import yaml
@@ -160,7 +159,7 @@ zones:
 
     def test_invalid_yaml_raises(self):
         with pytest.raises(Exception):
-            raw = yaml.safe_load("not: valid: yaml: [[[")
+            yaml.safe_load("not: valid: yaml: [[[")
 
     def test_missing_page_spec_raises(self):
         raw = {"zones": {"primitives": []}}
