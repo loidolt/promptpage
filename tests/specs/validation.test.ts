@@ -32,6 +32,11 @@ describe("sanitizeColor", () => {
     expect(sanitizeColor("#GGGGGG")).toBe("#CCCCCC");
     expect(sanitizeColor("#12345")).toBe("#CCCCCC");
   });
+
+  it("returns fallback for non-string values", () => {
+    expect(sanitizeColor(42 as unknown as string)).toBe("#CCCCCC");
+    expect(sanitizeColor(null as unknown as string)).toBe("#CCCCCC");
+  });
 });
 
 describe("sanitizeFont", () => {
@@ -49,6 +54,11 @@ describe("sanitizeFont", () => {
 
   it("rejects empty string", () => {
     expect(sanitizeFont("")).toBe("Helvetica");
+  });
+
+  it("returns fallback for non-string values", () => {
+    expect(sanitizeFont(123 as unknown as string)).toBe("Helvetica");
+    expect(sanitizeFont(undefined as unknown as string)).toBe("Helvetica");
   });
 });
 

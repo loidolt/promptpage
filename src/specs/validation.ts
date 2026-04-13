@@ -18,11 +18,13 @@ const FONT_PARAMS = new Set(["font"]);
 
 /** Validate a hex color string; returns fallback if invalid. */
 export function sanitizeColor(value: string): string {
+  if (typeof value !== "string") return DEFAULT_COLOR;
   return HEX_COLOR_RE.test(value) ? value : DEFAULT_COLOR;
 }
 
 /** Strip unsafe characters from a font-family value. */
 export function sanitizeFont(value: string): string {
+  if (typeof value !== "string") return "Helvetica";
   return SAFE_FONT_RE.test(value) ? value : "Helvetica";
 }
 
