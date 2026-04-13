@@ -18,6 +18,13 @@ env/
 .coverage
 htmlcov/
 
+# Node / TypeScript
+node_modules/
+*.tsbuildinfo
+
+# Wrangler (Cloudflare Workers)
+.wrangler/
+
 # IDE
 .vscode/
 .idea/
