@@ -8,7 +8,21 @@ export function docsLayoutPage(): string {
   <h1>Layout Guide</h1>
   <p class="subtitle">The complete reference for defining PromptPage layouts in YAML.</p>
 
-  <h2>File Structure</h2>
+  <nav class="toc">
+    <h4>Contents</h4>
+    <ul>
+      <li><a href="#file-structure">File Structure</a></li>
+      <li><a href="#meta">Meta</a></li>
+      <li><a href="#page-spec">Page Spec</a></li>
+      <li><a href="#global-variables">Global Variables</a></li>
+      <li><a href="#decorations">Decorations</a></li>
+      <li><a href="#zones">Zones</a></li>
+      <li><a href="#conditional-zones">Conditional Zones</a></li>
+      <li><a href="#full-example">Full Example</a></li>
+    </ul>
+  </nav>
+
+  <h2 id="file-structure">File Structure</h2>
   <p>A layout YAML file has four top-level sections:</p>
   <pre><code>meta:          # Name, description, tags
 page_spec:     # Page size and margins
@@ -16,7 +30,7 @@ global:        # Shared variables (colors, fonts)
 decorations:   # Full-page decorative elements (optional)
 zones:         # Content layout tree</code></pre>
 
-  <h2>Meta</h2>
+  <h2 id="meta">Meta</h2>
   <pre><code>meta:
   name: "Daily Planner"
   description: "Time-blocked daily page with priorities and notes"
@@ -24,7 +38,7 @@ zones:         # Content layout tree</code></pre>
   author: "Your Name"</code></pre>
   <p>All fields are optional. They're used for organization and returned in render responses.</p>
 
-  <h2>Page Spec</h2>
+  <h2 id="page-spec">Page Spec</h2>
 
   <h3>Using a Preset</h3>
   <pre><code>page_spec:
@@ -63,7 +77,7 @@ zones:         # Content layout tree</code></pre>
     side: left       # left, right, or top
     gutter_mm: 10    # extra margin on binding side</code></pre>
 
-  <h2>Global Variables</h2>
+  <h2 id="global-variables">Global Variables</h2>
   <p>The <code>global</code> section defines shared values referenced anywhere using <code>{variable_name}</code>:</p>
   <pre><code>global:
   accent_color: "#3B6B8A"
@@ -86,7 +100,7 @@ zones:         # Content layout tree</code></pre>
     align: center         # left, center, right
     font: "Helvetica"</code></pre>
 
-  <h2>Decorations</h2>
+  <h2 id="decorations">Decorations</h2>
   <p>Decorations are drawn on the full page safe area before zones render:</p>
   <pre><code>decorations:
   - type: accent_stripe
@@ -97,7 +111,7 @@ zones:         # Content layout tree</code></pre>
     color: "#CCCCCC"
     weight: 0.3</code></pre>
 
-  <h2>Zones</h2>
+  <h2 id="zones">Zones</h2>
   <p>Zones are the core layout system. A zone is either a <strong>leaf</strong> (draws primitives) or a <strong>split</strong> (subdivides into children).</p>
 
   <h3>Leaf Zone</h3>
@@ -188,7 +202,7 @@ ratio: [2, 3, 1]      # three columns in 2:3:1 ratio</code></pre>
     <li>Four values: <code>[5, 10, 8, 10]</code> &mdash; top, right, bottom, left</li>
   </ul>
 
-  <h2>Conditional Zones</h2>
+  <h2 id="conditional-zones">Conditional Zones</h2>
   <p>Show zones only on specific pages using <code>only:</code>:</p>
   <pre><code>children:
   cover:
@@ -211,7 +225,7 @@ ratio: [2, 3, 1]      # three columns in 2:3:1 ratio</code></pre>
     <tr><td><code>not_last</code></td><td>All except last page</td></tr>
   </table>
 
-  <h2>Full Example</h2>
+  <h2 id="full-example">Full Example</h2>
   <pre><code>meta:
   name: "Cornell Notes"
   description: "Cornell note-taking format"

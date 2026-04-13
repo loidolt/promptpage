@@ -42,7 +42,7 @@ export function landingPage(): string {
   <div class="features-grid">
     <div class="feature-card">
       <div class="icon">&#9998;</div>
-      <h3>23 Drawing Primitives</h3>
+      <h3>25 Drawing Primitives</h3>
       <p>Ruled lines, dot grids, graph paper, checkboxes, time slots, music staves, habit trackers, and more.</p>
     </div>
     <div class="feature-card">
@@ -53,7 +53,7 @@ export function landingPage(): string {
     <div class="feature-card">
       <div class="icon">&#9881;</div>
       <h3>Zone-Based Layout</h3>
-      <p>Recursive zone splitting system with percentage, fixed, equal, and ratio modes for pixel-perfect layouts.</p>
+      <p>Recursive zone splitting system with percentage, fixed, equal, and ratio modes for print-perfect layouts.</p>
     </div>
     <div class="feature-card">
       <div class="icon">&#129302;</div>

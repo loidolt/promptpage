@@ -1,10 +1,10 @@
 # PromptPage
 
-A Python engine that generates printable notebook page templates from YAML configuration files. Define your layout with a declarative zone system, choose from 23 drawing primitives, and render to PDF, SVG, or PNG. Optionally use AI to generate layouts from natural language descriptions.
+A Python engine that generates printable notebook page templates from YAML configuration files. Define your layout with a declarative zone system, choose from 25 drawing primitives, and render to PDF, SVG, or PNG. Optionally use AI to generate layouts from natural language descriptions.
 
 ## Features
 
-- **23 Drawing Primitives** -- ruled lines, dot grids, graph paper, isometric/hex grids, music staves, calligraphy guides, time slots, habit trackers, checkboxes, and more
+- **25 Drawing Primitives** -- ruled lines, dot grids, graph paper, isometric/hex grids, music staves, calligraphy guides, time slots, habit trackers, checkboxes, and more
 - **Recursive Zone System** -- split pages horizontally or vertically using percentages, fixed mm, equal parts, or ratios
 - **YAML Configuration** -- declarative layouts with variable substitution, inheritance, and conditional zones
 - **AI Generation** -- describe a layout in plain English and let Claude generate the YAML (requires Anthropic API key)

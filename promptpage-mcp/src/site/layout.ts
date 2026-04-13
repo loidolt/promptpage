@@ -38,7 +38,7 @@ ${content}
 <footer class="footer">
   PromptPage MCP Server v0.1.0 &middot;
   <a href="/docs/tools">Documentation</a> &middot;
-  <a href="https://github.com/loidolt/printable-templates">GitHub</a>
+  <a href="https://github.com/loidolt/promptpage">GitHub</a>
 </footer>
 </body>
 </html>`;

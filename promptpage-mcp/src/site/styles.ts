@@ -243,6 +243,35 @@ a:hover { text-decoration: underline; }
   color: var(--accent);
 }
 
+/* Table of contents */
+.toc {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 24px;
+  margin-bottom: 32px;
+}
+.toc h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toc li {
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+.toc a {
+  font-weight: 500;
+}
+
 /* Docs content */
 .docs-wrapper {
   max-width: var(--max-width);
