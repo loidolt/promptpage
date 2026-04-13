@@ -5,8 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from promptpage.config.schema import LayoutConfig
 from promptpage.layout.variables import substitute_variables
 from promptpage.specs.page_spec import PageSpec

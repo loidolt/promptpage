@@ -5,7 +5,7 @@ from __future__ import annotations
 import html as html_lib
 from typing import Any
 
-from promptpage.specs.page_spec import PageSpec, Rect
+from promptpage.specs.page_spec import PT_TO_MM, PageSpec, Rect
 
 
 def escape(text: str) -> str:
@@ -142,10 +142,9 @@ def render_page_number(
 
     sa = spec.safe_area
     # Position at bottom of safe area
-    pn_height = font_size / 2.835 + 2  # approx mm
+    pn_height = font_size * PT_TO_MM + 2
     pn_rect = Rect(sa.x, sa.bottom - pn_height, sa.width, pn_height)
 
-    text_align = {"left": "left", "center": "center", "right": "right"}.get(align, "center")
     justify = {"left": "flex-start", "center": "center", "right": "flex-end"}.get(align, "center")
 
     inner = (

@@ -1,6 +1,6 @@
 /** Specialty HTML primitives: music staff, calligraphy, time slots, habit rows, etc. */
 
-import { Rect } from "../../specs/page-spec.js";
+import { Rect, PT_TO_MM } from "../../specs/page-spec.js";
 import { escapeHtml } from "../html-engine.js";
 import { registerPrimitive } from "../registry.js";
 
@@ -189,7 +189,7 @@ registerPrimitive("habit_row", (rect: Rect, p: Record<string, unknown>): string 
   if (labelWidthMm != null) {
     lw = labelWidthMm;
   } else if (label) {
-    lw = Math.max(label.length * fontSize * 0.5 / 2.835, 20);
+    lw = Math.max(label.length * fontSize * 0.5 * PT_TO_MM, 20);
   } else {
     lw = 0;
   }

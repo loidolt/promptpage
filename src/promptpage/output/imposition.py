@@ -7,14 +7,7 @@ Supports:
 
 from __future__ import annotations
 
-import io
-import math
 from pathlib import Path
-
-from reportlab.lib.units import mm as RL_MM
-from reportlab.pdfgen.canvas import Canvas
-
-from promptpage.specs.page_spec import MM_TO_PT
 
 
 def impose_booklet(input_pdf: Path, output_pdf: Path) -> None:
@@ -29,7 +22,6 @@ def impose_booklet(input_pdf: Path, output_pdf: Path) -> None:
     Requires PyPDF2 or pypdf.
     """
     pages = _read_pdf_pages(input_pdf)
-    n = len(pages)
 
     # Pad to multiple of 4
     while len(pages) % 4 != 0:
@@ -97,9 +89,9 @@ def _write_imposed_pdf(
 ) -> None:
     """Write imposed PDF with page pairs placed side by side."""
     try:
-        from pypdf import PdfReader, PdfWriter, PageObject, Transformation
+        from pypdf import PageObject, PdfWriter
     except ImportError:
-        from PyPDF2 import PdfReader, PdfWriter, PageObject, Transformation
+        from PyPDF2 import PageObject, PdfWriter
 
     if not pages:
         return

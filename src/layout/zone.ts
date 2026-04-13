@@ -52,6 +52,12 @@ function resolve(
   const [childNames, childNodes] = extractChildren(children);
   const childRects = computeSplits(splitDir, node, rect, childNames.length);
 
+  if (childRects.length < childNames.length) {
+    throw new Error(
+      `Zone split produced ${childRects.length} rects but ${childNames.length} children exist`,
+    );
+  }
+
   const results: ResolvedZone[] = [];
   for (let i = 0; i < childNames.length; i++) {
     results.push(
@@ -123,6 +129,9 @@ function percentageSplit(direction: string, rect: Rect, pct: string | number): R
   } else {
     pctNum = pct;
   }
+  if (isNaN(pctNum)) {
+    throw new Error(`Invalid percentage value: ${pct}`);
+  }
 
   if (direction === "horizontal") {
     const offset = rect.height * pctNum / 100.0;
@@ -142,6 +151,7 @@ function mmSplit(direction: string, rect: Rect, mm: number): Rect[] {
 }
 
 function equalSplit(direction: string, rect: Rect, n: number): Rect[] {
+  if (n <= 0) return [];
   const results: Rect[] = [];
   if (direction === "horizontal") {
     const h = rect.height / n;
@@ -159,6 +169,7 @@ function equalSplit(direction: string, rect: Rect, n: number): Rect[] {
 
 function ratioSplit(direction: string, rect: Rect, ratio: number[]): Rect[] {
   const total = ratio.reduce((a, b) => a + b, 0);
+  if (total <= 0) return [];
   const results: Rect[] = [];
 
   if (direction === "horizontal") {

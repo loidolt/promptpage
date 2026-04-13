@@ -1,11 +1,10 @@
 /** Grid and line HTML primitives using CSS gradients and inline SVG. */
 
-import { Rect } from "../../specs/page-spec.js";
+import { Rect, PT_TO_MM } from "../../specs/page-spec.js";
 import { registerPrimitive } from "../registry.js";
 
-let _counter = 0;
 function uid(): string {
-  return `p${(++_counter).toString(36)}`;
+  return `p${Math.random().toString(36).slice(2, 8)}`;
 }
 
 registerPrimitive("ruled_lines", (rect: Rect, p: Record<string, unknown>): string => {
@@ -14,7 +13,7 @@ registerPrimitive("ruled_lines", (rect: Rect, p: Record<string, unknown>): strin
   const weight = (p.weight as number) ?? 0.3;
   const style = (p.style as string) ?? "solid";
 
-  const weightMm = weight * 0.353;
+  const weightMm = weight * PT_TO_MM;
 
   if (style === "dashed") {
     const lines: string[] = [];
@@ -71,7 +70,7 @@ registerPrimitive("graph_grid", (rect: Rect, p: Record<string, unknown>): string
   const majorColor = (p.major_color as string | null | undefined) ?? color;
   const majorWeight = (p.major_weight as number) ?? 0.5;
 
-  const weightMm = weight * 0.353;
+  const weightMm = weight * PT_TO_MM;
 
   let result =
     `<div style="position:absolute; inset:0; ` +

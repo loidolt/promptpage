@@ -1,6 +1,6 @@
 /** Interactive HTML primitives: checkboxes, numbering. */
 
-import { Rect } from "../../specs/page-spec.js";
+import { Rect, PT_TO_MM } from "../../specs/page-spec.js";
 import { registerPrimitive } from "../registry.js";
 
 registerPrimitive("checkbox_column", (rect: Rect, p: Record<string, unknown>): string => {
@@ -39,7 +39,7 @@ registerPrimitive("numbering_column", (rect: Rect, p: Record<string, unknown>): 
   const color = (p.color as string) ?? "#BBBBBB";
   const font = (p.font as string) ?? "Helvetica";
 
-  const fontHeightMm = fontSize / 2.835;
+  const fontHeightMm = fontSize * PT_TO_MM;
   const items: string[] = [];
 
   let y = spacingMm;

@@ -6,12 +6,13 @@ from pathlib import Path
 from typing import Any
 
 from reportlab.graphics import renderSVG
-from reportlab.graphics.shapes import Drawing, Group, Line, Circle, Rect as RLRect, String
+from reportlab.graphics.shapes import Circle, Drawing, Line, String
+from reportlab.graphics.shapes import Rect as RLRect
 from reportlab.lib.colors import HexColor
 
 from promptpage.config.loader import LayoutConfig, resolve_page_spec
 from promptpage.layout.zone import resolve_zones
-from promptpage.specs.page_spec import MM_TO_PT, PageSpec
+from promptpage.specs.page_spec import MM_TO_PT, PT_TO_MM
 from promptpage.specs.validation import clamp_params
 
 
@@ -220,7 +221,7 @@ def _svg_label(drawing, page_h, rect, *, text="", font_size=9, font="Helvetica",
     elif len(pad) < 4:
         pad = pad + [0] * (4 - len(pad))
 
-    fh = font_size / 2.835
+    fh = font_size * PT_TO_MM
     if "top" in position:
         y = rect.y + pad[0] + fh
     else:

@@ -1,6 +1,6 @@
 /** HTML/CSS rendering engine -- builds self-contained printable HTML pages. */
 
-import { Rect, safeArea, type PageSpec } from "../specs/page-spec.js";
+import { Rect, PT_TO_MM, safeArea, type PageSpec } from "../specs/page-spec.js";
 
 export function escapeHtml(text: string): string {
   return text
@@ -11,6 +11,40 @@ export function escapeHtml(text: string): string {
     .replace(/'/g, "&#39;");
 }
 
+/** Shared CSS reset and base styles used by both page and sheet documents. */
+export function baseCss(): string {
+  return `
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  background: #f0f0f0;
+  font-family: Helvetica, Arial, sans-serif;
+}
+.zone {
+  position: absolute;
+  overflow: hidden;
+}`;
+}
+
+/** Wrap body HTML in a full HTML document with the given title and CSS. */
+export function wrapHtmlDocument(title: string, css: string, bodyHtml: string): string {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<style>
+${css}
+</style>
+</head>
+<body>
+${bodyHtml}
+</body>
+</html>`;
+}
+
 export function buildDocument(
   pagesHtml: string[],
   spec: PageSpec,
@@ -19,19 +53,12 @@ export function buildDocument(
   const w = spec.width;
   const h = spec.height;
 
-  const css = `
-* { margin: 0; padding: 0; box-sizing: border-box; }
+  const css = `${baseCss()}
 @page { size: ${w}mm ${h}mm; margin: 0; }
 @media print {
   body { margin: 0; }
   .page { page-break-after: always; }
   .page:last-child { page-break-after: auto; }
-}
-body {
-  margin: 0;
-  padding: 0;
-  background: #f0f0f0;
-  font-family: Helvetica, Arial, sans-serif;
 }
 .page {
   width: ${w}mm;
@@ -48,28 +75,9 @@ body {
     box-shadow: none;
   }
 }
-.zone {
-  position: absolute;
-  overflow: hidden;
-}
 ${extraCss}`;
 
-  const pagesJoined = pagesHtml.join("\n");
-
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PromptPage Template</title>
-<style>
-${css}
-</style>
-</head>
-<body>
-${pagesJoined}
-</body>
-</html>`;
+  return wrapHtmlDocument("PromptPage Template", css, pagesHtml.join("\n"));
 }
 
 export function zoneDiv(rect: Rect, content: string, className: string = "zone"): string {
@@ -123,7 +131,7 @@ export function renderPageNumber(
   const font = (config.font as string) ?? "Helvetica";
 
   const sa = safeArea(spec);
-  const pnHeight = fontSize / 2.835 + 2;
+  const pnHeight = fontSize * PT_TO_MM + 2;
   const pnRect = new Rect(sa.x, sa.bottom - pnHeight, sa.width, pnHeight);
 
   const textAlign = ({ left: "left", center: "center", right: "right" } as Record<string, string>)[align] ?? "center";

@@ -10,8 +10,6 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-from promptpage.specs.page_spec import Rect
-
 HtmlPrimitiveFunc = Callable[..., str]
 
 _REGISTRY: dict[str, HtmlPrimitiveFunc] = {}

@@ -2,7 +2,7 @@
 
 from promptpage.engine.drawing import DrawingEngine
 from promptpage.engine.registry import primitive
-from promptpage.specs.page_spec import Rect
+from promptpage.specs.page_spec import PT_TO_MM, Rect
 
 
 @primitive("music_staff")
@@ -128,7 +128,7 @@ def time_slots(
                 "{ampm}", "am" if hour < 12 else "pm"
             )
             engine.set_fill_color(label_color)
-            engine.draw_string(rect.x, y + font_size / 2.835 * 0.3, label)
+            engine.draw_string(rect.x, y + font_size * PT_TO_MM * 0.3, label)
 
         # Draw line
         if i < slots:
@@ -167,7 +167,7 @@ def day_number_headers(
     engine.set_font(font, font_size)
 
     cell_start_x = rect.x + label_width_mm + 2
-    font_height_mm = font_size / 2.835
+    font_height_mm = font_size * PT_TO_MM
     text_y = rect.y + rect.height / 2 + font_height_mm * 0.3
 
     for i in range(days):
@@ -203,14 +203,14 @@ def habit_row(
     if label_width_mm is not None:
         label_width = label_width_mm
     elif label:
-        label_width = max(len(label) * font_size * 0.5 / 2.835, 20)
+        label_width = max(len(label) * font_size * 0.5 * PT_TO_MM, 20)
     else:
         label_width = 0
 
     if label:
         engine.set_fill_color(label_color)
         engine.set_font(font, font_size)
-        label_y = rect.y + rect.height / 2 + font_size / 2.835 * 0.3
+        label_y = rect.y + rect.height / 2 + font_size * PT_TO_MM * 0.3
         engine.draw_string(rect.x + 1, label_y, label)
     elif label_underline and label_width > 0:
         # Draw a writing line in the label area for handwriting
@@ -268,7 +268,7 @@ def rating_scale(
         engine.set_fill_color(label_color)
         engine.set_font(font, font_size)
         engine.draw_right_string(
-            start_x - 3, cy + font_size / 2.835 * 0.3, label_left
+            start_x - 3, cy + font_size * PT_TO_MM * 0.3, label_left
         )
 
     # Draw shapes
@@ -282,7 +282,7 @@ def rating_scale(
             engine.circle(cx, cy, size_mm / 2, fill=0, stroke=1)
             engine.set_fill_color(color)
             engine.set_font(font, font_size - 1)
-            engine.draw_centred_string(cx, cy + font_size / 2.835 * 0.3,
+            engine.draw_centred_string(cx, cy + font_size * PT_TO_MM * 0.3,
                                        str(min_val + i))
         else:  # square
             box = Rect(cx - size_mm / 2, cy - size_mm / 2, size_mm, size_mm)
@@ -293,7 +293,7 @@ def rating_scale(
         engine.set_fill_color(label_color)
         engine.set_font(font, font_size)
         last_x = start_x + (count - 1) * (size_mm + spacing_mm) + size_mm
-        engine.draw_string(last_x + 3, cy + font_size / 2.835 * 0.3, label_right)
+        engine.draw_string(last_x + 3, cy + font_size * PT_TO_MM * 0.3, label_right)
 
 
 @primitive("progress_bar")

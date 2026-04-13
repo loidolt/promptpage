@@ -5,20 +5,18 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+# Ensure all HTML primitives are registered
+import promptpage.engine.html_primitives  # noqa: F401
 from promptpage.config.loader import LayoutConfig, resolve_page_spec
 from promptpage.engine.html_engine import (
     build_document,
     build_page,
     render_page_number,
-    zone_div,
 )
 from promptpage.engine.html_registry import get_html_primitive
 from promptpage.layout.html_composer import compose_html
-from promptpage.specs.page_spec import PageSpec
+from promptpage.specs.page_spec import PT_TO_MM, PageSpec
 from promptpage.specs.validation import clamp_params
-
-# Ensure all HTML primitives are registered
-import promptpage.engine.html_primitives  # noqa: F401
 
 
 def render_page_html(
@@ -35,7 +33,7 @@ def render_page_html(
     content_area = None
     if page_number_config and page_number_config.get("enabled"):
         pn_font_size = page_number_config.get("font_size", 7)
-        pn_reserve_mm = pn_font_size / 2.835 + 4
+        pn_reserve_mm = pn_font_size * PT_TO_MM + 4
         content_area = spec.safe_area.inset(0, 0, pn_reserve_mm, 0)
 
     # Render decorations
